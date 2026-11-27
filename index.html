@@ -177,8 +177,72 @@ pre.cmds{font:.88rem/1.6 var(--mono);background:var(--sunk);border:1px solid var
 .guide .btns{display:flex;gap:.5rem;flex-wrap:wrap;margin:.6rem 0}
 .note{border-left:4px solid var(--warn);background:var(--warn-soft);padding:.6rem .9rem;border-radius:0 8px 8px 0;margin:.6rem 0}
 
+/* explorator radiouri romanesti */
+.rofilters{display:grid;grid-template-columns:minmax(220px,2fr) minmax(150px,1fr) minmax(150px,1fr) auto;gap:.75rem;align-items:end}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem;margin:1rem 0 .2rem}
+.chip{font:600 .9rem/1 var(--font);min-height:40px;padding:.5rem .9rem;border-radius:999px;border:1px solid var(--line);
+  background:var(--panel);color:var(--ink);cursor:pointer}
+.chip:hover{border-color:var(--muted)}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+.chip .c{font-weight:400;opacity:.7;margin-left:.3rem;font-variant-numeric:tabular-nums}
+.stations{list-style:none;margin:1rem 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:.7rem}
+.st{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:.75rem .8rem;display:grid;
+  grid-template-columns:52px minmax(0,1fr);gap:.4rem .8rem;align-items:center}
+.st.on{border-color:var(--led);box-shadow:0 0 0 1px var(--led) inset}
+.logo{width:52px;height:52px;border-radius:10px;background:var(--strip);color:var(--key-ink);display:grid;place-items:center;
+  font:700 1.05rem/1 var(--font-disp);overflow:hidden;flex:none;position:relative}
+.logo img{width:100%;height:100%;object-fit:cover;background:#fff;position:absolute;inset:0}
+.st .name{font-weight:600;margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.st .meta{margin:.05rem 0 0;color:var(--muted);font-size:.83rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.st .tags{display:flex;gap:.3rem;flex-wrap:wrap;margin-top:.25rem}
+.tag{font-size:.75rem;font-weight:600;padding:.12rem .45rem;border-radius:5px;background:var(--sunk);color:var(--muted)}
+.tag.warn{background:var(--warn-soft);color:var(--warn)}
+.tag.ok{background:var(--led-soft);color:var(--led)}
+.st .acts{grid-column:1/-1;display:flex;gap:.4rem;flex-wrap:wrap}
+.st .acts .btn{min-height:40px;padding:.45rem .75rem;font-size:.9rem;flex:1 1 auto}
+.more{display:flex;justify-content:center;margin-top:1rem}
+
+/* player, in stilul benzii boxei */
+.dock{position:sticky;bottom:0;margin-top:2rem;z-index:5;display:flex;flex-direction:column;gap:.5rem}
+.player{background:linear-gradient(var(--strip-2),var(--strip));color:var(--key-ink);border-radius:14px;padding:.7rem .9rem;
+  display:grid;grid-template-columns:56px minmax(0,1fr) 180px auto;gap:.5rem 1rem;align-items:center;
+  box-shadow:0 -8px 24px rgba(0,0,0,.18)}
+.player[hidden]{display:none}
+.pl-logo{width:56px;height:56px;border-radius:10px;background:#3A434C;display:grid;place-items:center;font:700 1.1rem/1 var(--font-disp);
+  overflow:hidden;position:relative}
+.pl-logo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#fff}
+.lcd{background:#0B0F0D;border:1px solid #2A3A33;border-radius:8px;padding:.35rem .7rem;min-width:0;
+  font-family:var(--mono);color:#7CF2BE;box-shadow:inset 0 0 12px rgba(63,203,147,.12)}
+.lcd p{margin:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.lcd-top{font-size:.75rem;color:#4FB88E;display:flex;gap:.6rem;align-items:center}
+.lcd-name{font-size:1.05rem;font-weight:600;letter-spacing:.02em}
+.live{background:#B3261E;color:#fff;font-weight:700;padding:.05rem .4rem;border-radius:4px;font-size:.7rem;letter-spacing:.06em}
+.live.off{background:#4B555F}
+.player canvas{width:180px;height:44px;background:#0B0F0D;border-radius:6px;border:1px solid #2A3A33}
+.pl-ctl{display:flex;gap:.4rem;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.player .btn{background:transparent;color:var(--key-ink);border-color:#4A545E;min-height:40px;padding:.45rem .75rem;font-size:.9rem}
+.player .btn:hover{border-color:var(--key-ink)}
+.player .btn.accent{background:var(--led-glow);color:#08110D;border-color:var(--led-glow)}
+.player .btn.accent:hover{filter:brightness(1.1)}
+.player input[type=range]{width:90px;accent-color:var(--led-glow)}
+.player :focus-visible{outline-color:#86B4FF}
+.dock .status{margin-top:0}
+
+/* meniul "Pune pe buton" */
+.menu{position:fixed;z-index:20;min-width:260px;background:var(--panel);border:1px solid var(--line);border-radius:12px;
+  padding:.35rem;box-shadow:0 12px 32px rgba(0,0,0,.22)}
+.menu[hidden]{display:none}
+.menu p{margin:.3rem .55rem .4rem;font-size:.8rem;color:var(--muted);font-weight:600}
+.menu button{display:flex;gap:.7rem;align-items:center;width:100%;min-height:44px;padding:.45rem .55rem;border:0;border-radius:8px;
+  background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.menu button:hover,.menu button:focus{background:var(--sunk);outline:none}
+.menu button:focus-visible{outline:3px solid var(--focus);outline-offset:-3px}
+.menu .cap{flex:none}
+.menu .cur{color:var(--muted);font-size:.85rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.menu .cur.none{font-style:italic}
+
 /* bara de stare */
-.status{position:sticky;bottom:0;margin-top:2rem;background:var(--panel);border:1px solid var(--line);border-radius:12px;
+.status{position:relative;margin-top:2rem;background:var(--panel);border:1px solid var(--line);border-radius:12px;
   padding:.75rem 1rem;display:flex;align-items:center;gap:.7rem;box-shadow:0 -6px 18px rgba(0,0,0,.06)}
 .status .dot{background:var(--muted)}
 .status.ok .dot{background:var(--led)}
@@ -193,7 +257,14 @@ footer{margin-top:1.5rem;display:flex;justify-content:space-between;align-items:
   .device{grid-template-columns:1fr auto}
   .device .conn{grid-column:1/-1;justify-self:start;text-align:left}
 }
+@media (max-width:980px){
+  .rofilters{grid-template-columns:1fr 1fr}
+  .player{grid-template-columns:56px minmax(0,1fr)}
+  .player canvas{display:none}
+  .pl-ctl{grid-column:1/-1;justify-content:flex-start}
+}
 @media (max-width:640px){
+  .rofilters{grid-template-columns:1fr}
   .grid{grid-template-columns:1fr}
   .keys{grid-template-columns:repeat(3,1fr)}
   .device{grid-template-columns:1fr}
@@ -267,12 +338,28 @@ footer{margin-top:1.5rem;display:flex;justify-content:space-between;align-items:
 
 <section class="tabs" aria-label="Posturi și ajutor">
   <div role="tablist" aria-label="Secțiuni">
-    <button role="tab" id="t-lib" aria-controls="p-lib" aria-selected="true">Posturile mele</button>
-    <button role="tab" id="t-src" aria-controls="p-src" aria-selected="false" tabindex="-1">Caută posturi</button>
+    <button role="tab" id="t-ro" aria-controls="p-ro" aria-selected="true">Radiouri românești</button>
+    <button role="tab" id="t-lib" aria-controls="p-lib" aria-selected="false" tabindex="-1">Posturile mele</button>
+    <button role="tab" id="t-src" aria-controls="p-src" aria-selected="false" tabindex="-1">Caută în toată lumea</button>
     <button role="tab" id="t-gd" aria-controls="p-gd" aria-selected="false" tabindex="-1">Ghid de configurare</button>
   </div>
 
-  <div role="tabpanel" id="p-lib" aria-labelledby="t-lib">
+  <div role="tabpanel" id="p-ro" aria-labelledby="t-ro">
+    <div class="rofilters">
+      <div class="q"><label class="f" for="ro-q">Caută un post</label>
+        <input type="search" id="ro-q" placeholder="ex. Radio Cluj, Kiss, Magic, Rock FM" autocomplete="off"></div>
+      <div><label class="f" for="ro-region">Regiune</label><select id="ro-region"><option value="">Toată țara</option></select></div>
+      <div><label class="f" for="ro-sort">Ordine</label>
+        <select id="ro-sort"><option value="pop">Cele mai ascultate</option><option value="az">Alfabetic</option><option value="br">Calitate (kbps)</option></select></div>
+      <label class="check"><input type="checkbox" id="ro-http"> Doar link-uri http (cele mai sigure pe boxă)</label>
+    </div>
+    <div class="chips" role="group" aria-label="Gen muzical" id="ro-genres"></div>
+    <p class="results-note" id="ro-note" aria-live="polite">Se încarcă lista posturilor din România…</p>
+    <ul class="stations" id="ro-list" aria-label="Posturi de radio din România"></ul>
+    <div class="more"><button class="btn" type="button" id="ro-more" hidden>Arată mai multe posturi</button></div>
+  </div>
+
+  <div role="tabpanel" id="p-lib" aria-labelledby="t-lib" hidden>
     <form class="addform" id="addform">
       <div><label class="f" for="add-name">Nume</label><input type="text" id="add-name" placeholder="ex. Radio Cluj"></div>
       <div><label class="f" for="add-url">Link stream</label><input type="url" id="add-url" inputmode="url" spellcheck="false" placeholder="http://…" required></div>
@@ -357,7 +444,27 @@ Pro FM	http://stream.profm.ro:8012/profm.mp3"></textarea>
 </section>
 </main>
 
+<div class="dock">
+<section class="player" id="player" aria-label="Player radio" hidden>
+  <div class="pl-logo" id="pl-logo" aria-hidden="true"></div>
+  <div class="lcd">
+    <p class="lcd-top"><span class="live" id="pl-live">LIVE</span><span id="pl-meta"></span></p>
+    <p class="lcd-name" id="pl-name"></p>
+  </div>
+  <canvas id="pl-viz" width="180" height="44" aria-hidden="true"></canvas>
+  <div class="pl-ctl">
+    <button class="btn" type="button" id="pl-toggle">Pauză</button>
+    <label class="vh" for="pl-vol">Volum în browser</label>
+    <input type="range" id="pl-vol" min="0" max="100" value="80">
+    <button class="btn" type="button" id="pl-box">Ascultă pe boxă</button>
+    <button class="btn accent" type="button" id="pl-assign" aria-haspopup="menu" aria-expanded="false">Pune pe buton…</button>
+    <button class="btn" type="button" id="pl-fav">☆ Salvează</button>
+    <button class="btn quiet" type="button" id="pl-close" aria-label="Oprește și închide playerul">✕</button>
+  </div>
+</section>
 <div class="status" id="status" role="status" aria-live="polite"><span class="dot" aria-hidden="true"></span><span id="status-t">Pregătit.</span></div>
+</div>
+<div class="menu" id="menu" role="menu" hidden></div>
 <footer>
   <span>Posturile se păstrează în acest browser. Pentru alt calculator, salvează-le într-un fișier.</span>
   <span class="tools">
@@ -546,22 +653,24 @@ async function radioSearch(q, ro){
   if (q) p.set("name", q);
   if (ro) p.set("countrycode", "RO");
   if (!q && !ro) throw new Error("Scrie numele unui post.");
+  const seen = new Set(), out = [];
+  for (const s of await rbGet(`/json/stations/search?${p}`)){
+    const url = (s.url_resolved || s.url || "").trim();
+    if (!url || seen.has(url)) continue; seen.add(url);
+    out.push({name:(s.name || "").trim(), country:s.countrycode || "", codec:s.codec || "",
+      bitrate:s.bitrate || 0, url, ok: s.lastcheckok === 1});
+  }
+  out.sort((a,b) => (/^https:/i.test(a.url) - /^https:/i.test(b.url)) || (b.ok - a.ok));
+  return out;
+}
+async function rbGet(path){
   for (const base of RB){
     try {
-      const r = await fetch(`${base}/json/stations/search?${p}`, {signal: AbortSignal.timeout(8000)});
-      if (!r.ok) continue;
-      const seen = new Set(), out = [];
-      for (const s of await r.json()){
-        const url = (s.url_resolved || s.url || "").trim();
-        if (!url || seen.has(url)) continue; seen.add(url);
-        out.push({name:(s.name || "").trim(), country:s.countrycode || "", codec:s.codec || "",
-          bitrate:s.bitrate || 0, url, ok: s.lastcheckok === 1});
-      }
-      out.sort((a,b) => (/^https:/i.test(a.url) - /^https:/i.test(b.url)) || (b.ok - a.ok));
-      return out;
+      const r = await fetch(base + path, {signal: AbortSignal.timeout(10000)});
+      if (r.ok) return await r.json();
     } catch(_) {}
   }
-  throw new Error("Căutarea nu răspunde acum. Verifică internetul și încearcă din nou.");
+  throw new Error("Lista de posturi nu răspunde acum. Verifică internetul și încearcă din nou.");
 }
 
 /* Verificare link din browser: playlist / https / se aude. */
@@ -1106,6 +1215,379 @@ $("#searchform").addEventListener("submit", async e => {
   });
 });
 
+/* =====================================================================
+   Explorator radiouri romanesti
+   ===================================================================== */
+const GENRES = [
+  ["Pop & hituri", /\b(pop|hits?|top ?40|chart|mainstream)\b/],
+  ["Dance & electronic", /\b(dance|electronic|edm|house|techno|trance|club|disco)\b/],
+  ["Rock & metal", /\b(rock|metal|alternative|indie|punk|grunge)\b/],
+  ["Muzică populară", /\b(folk|populara|popular[aă]|traditional|etno|ethno|folclor|muzica romaneasca)\b/],
+  ["Manele", /\b(manele|manea|lautareasca)\b/],
+  ["Oldies & retro", /\b(oldies|retro|70s|80s|90s|goldies|classic hits)\b/],
+  ["Știri & talk", /\b(news|stiri|știri|talk|informatii|public radio|actualitati)\b/],
+  ["Jazz & blues", /\b(jazz|blues|soul|lounge|chill)\b/],
+  ["Clasică", /\b(classical|clasica|clasic[aă]|opera|symphon)/],
+  ["Creștin", /\b(christian|crestin|creștin|religious|religios|ortodox|gospel|worship|biserica)\b/],
+  ["Hip-hop & R&B", /\b(hip ?hop|rap|r&b|rnb|urban|trap)\b/],
+  ["Copii", /\b(kids|copii|children)\b/],
+];
+const fold = s => (s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+const ro = {all:[], loaded:false, loading:null, genre:"", shown:0, filtered:[]};
+const RO_PAGE = 48;
+
+function normStation(s){
+  const urls = [...new Set([s.url_resolved, s.url].map(u => (u || "").trim()).filter(u => /^https?:\/\//i.test(u)))];
+  const tags = (s.tags || "").split(",").map(t => t.trim()).filter(Boolean);
+  const state = (s.state || "").replace(/^(jud(e|ț|t)ul|county of)\s+/i, "").replace(/\s+(county|jude(t|ț)ul)$/i, "").trim();
+  return {id: s.stationuuid || urls[0], name: (s.name || "").replace(/\s+/g, " ").trim() || "Fără nume", urls,
+    favicon: s.favicon || "", state, tags, hay: fold([s.name, tags.join(" "), state].join(" ")),
+    codec: s.codec || "", bitrate: s.bitrate || 0, clicks: s.clickcount || 0, votes: s.votes || 0, ok: s.lastcheckok === 1};
+}
+const httpUrl = st => st.urls.find(u => /^http:/i.test(u));
+function speakerUrl(st){ return httpUrl(st) || st.urls[0].replace(/^https:/i, "http:"); }
+function browserUrls(st){
+  const https = st.urls.filter(u => /^https:/i.test(u));
+  return [...https, ...st.urls.filter(u => !https.includes(u))];
+}
+function genreOf(st){ return GENRES.filter(([, re]) => re.test(st.hay)).map(([g]) => g); }
+
+async function loadRo(){
+  if (ro.loaded) return;
+  if (ro.loading) return ro.loading;
+  ro.loading = (async () => {
+    try {
+      const data = await rbGet("/json/stations/bycountrycodeexact/RO?hidebroken=true&order=clickcount&reverse=true&limit=3000");
+      const seen = new Set();
+      ro.all = data.map(normStation).filter(st => {
+        if (!st.urls.length) return false;
+        const k = fold(st.name) + "|" + st.urls[0];
+        if (seen.has(k)) return false; seen.add(k); return true;
+      });
+      ro.all.forEach(st => st.genres = genreOf(st));
+      ro.loaded = true;
+      buildRoFilters(); applyRo();
+    } catch(e){
+      $("#ro-note").textContent = String(e.message || e);
+      $("#ro-note").append(" ", el("button", {class:"btn", type:"button", onclick: () => { ro.loading = null; $("#ro-note").textContent = "Se încarcă…"; loadRo(); }}, "Încearcă din nou"));
+    } finally { ro.loading = null; }
+  })();
+  return ro.loading;
+}
+
+function buildRoFilters(){
+  const counts = {};
+  for (const st of ro.all){ if (!st.state) continue; const k = fold(st.state); (counts[k] = counts[k] || {n:0, names:{}}).n++; counts[k].names[st.state] = (counts[k].names[st.state] || 0) + 1; }
+  const regions = Object.entries(counts).filter(([, v]) => v.n >= 2)
+    .map(([k, v]) => [k, Object.entries(v.names).sort((a,b) => b[1]-a[1])[0][0], v.n])
+    .sort((a,b) => a[1].localeCompare(b[1], "ro"));
+  const sel = $("#ro-region");
+  sel.textContent = ""; sel.append(el("option", {value:"", text:`Toată țara (${ro.all.length})`}));
+  regions.forEach(([k, name, n]) => sel.append(el("option", {value:k, text:`${name} (${n})`})));
+
+  const box = $("#ro-genres"); box.textContent = "";
+  const all = [["Toate", ro.all.length], ...GENRES.map(([g]) => [g, ro.all.filter(st => st.genres.includes(g)).length]).filter(([, n]) => n > 0)];
+  all.forEach(([g, n]) => {
+    const val = g === "Toate" ? "" : g;
+    box.append(el("button", {class:"chip", type:"button", "aria-pressed": String(ro.genre === val),
+      onclick: e => { ro.genre = val; box.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", String(c === e.currentTarget))); applyRo(); }},
+      g, el("span", {class:"c", text:String(n)})));
+  });
+}
+
+function applyRo(){
+  if (!ro.loaded) return;
+  const q = fold($("#ro-q").value.trim()).split(/\s+/).filter(Boolean);
+  const region = $("#ro-region").value, onlyHttp = $("#ro-http").checked, sort = $("#ro-sort").value;
+  let list = ro.all.filter(st =>
+    (!ro.genre || st.genres.includes(ro.genre)) &&
+    (!region || fold(st.state) === region) &&
+    (!onlyHttp || httpUrl(st)) &&
+    q.every(w => st.hay.includes(w)));
+  if (sort === "az") list = list.slice().sort((a,b) => a.name.localeCompare(b.name, "ro"));
+  else if (sort === "br") list = list.slice().sort((a,b) => b.bitrate - a.bitrate || b.clicks - a.clicks);
+  ro.filtered = list; ro.shown = 0;
+  $("#ro-list").textContent = "";
+  $("#ro-note").textContent = list.length
+    ? `${list.length === 1 ? "Un post" : list.length + " posturi"}. Apasă „Ascultă” ca să-l pornești aici, apoi „Pune pe buton…” ca să-l trimiți pe boxă.`
+    : "Niciun post nu se potrivește. Încearcă alt nume sau scoate un filtru.";
+  moreRo();
+}
+function moreRo(){
+  const ul = $("#ro-list");
+  const next = ro.filtered.slice(ro.shown, ro.shown + RO_PAGE);
+  next.forEach(st => ul.append(stationCard(st)));
+  ro.shown += next.length;
+  $("#ro-more").hidden = ro.shown >= ro.filtered.length;
+  if (!$("#ro-more").hidden) $("#ro-more").textContent = `Arată mai multe (încă ${ro.filtered.length - ro.shown})`;
+}
+
+function initials(name){ return name.replace(/^radio\s+/i, "").split(/\s+/).slice(0, 2).map(w => w[0] || "").join("").toUpperCase() || "R"; }
+function logoNode(st, cls){
+  const box = el("div", {class:cls, "aria-hidden":"true", text: initials(st.name)});
+  if (st.favicon){
+    const img = el("img", {src: st.favicon.replace(/^http:/i, "https:"), alt:"", loading:"lazy", referrerpolicy:"no-referrer"});
+    img.addEventListener("error", () => img.remove());
+    box.append(img);
+  }
+  return box;
+}
+function stationCard(st){
+  const live = player.st && player.st.id === st.id;
+  const tags = [];
+  if (st.bitrate) tags.push(el("span", {class:"tag", text:`${st.bitrate} kbps`}));
+  if (st.codec) tags.push(el("span", {class:"tag", text:st.codec}));
+  tags.push(httpUrl(st) ? el("span", {class:"tag ok", text:"merge pe boxă"}) : el("span", {class:"tag warn", text:"doar HTTPS"}));
+  const meta = [st.state, st.genres[0] || st.tags.slice(0, 2).join(", ")].filter(Boolean).join(" · ");
+  const li = el("li", {class:"st" + (live ? " on" : ""), "data-id": st.id},
+    logoNode(st, "logo"),
+    el("div", {}, el("p", {class:"name", text:st.name}), el("p", {class:"meta", text: meta || "România"}), el("div", {class:"tags"}, ...tags)),
+    el("div", {class:"acts"},
+      el("button", {class:"btn", type:"button", "aria-label": `${live ? "Oprește" : "Ascultă"} ${st.name}`,
+        onclick: () => (player.st && player.st.id === st.id && !player.audio?.paused) ? stopPlayer() : playStation(st)}, live ? "■ Oprește" : "▶ Ascultă"),
+      el("button", {class:"btn primary", type:"button", "aria-haspopup":"menu", "aria-expanded":"false", "aria-label": `Pune ${st.name} pe un buton al boxei`,
+        onclick: e => openMenu(e.currentTarget, st)}, "Pune pe buton…"),
+      el("button", {class:"btn quiet", type:"button", "aria-label": `Salvează ${st.name} la Posturile mele`,
+        onclick: () => favStation(st)}, "☆")));
+  return li;
+}
+function markLive(){
+  document.querySelectorAll("#ro-list .st").forEach(li => {
+    const on = !!(player.st && li.dataset.id === player.st.id && player.playing);
+    li.classList.toggle("on", on);
+    const b = li.querySelector(".acts .btn");
+    b.textContent = on ? "■ Oprește" : "▶ Ascultă";
+  });
+}
+
+["input", "change"].forEach(ev => {
+  $("#ro-q").addEventListener(ev, () => { clearTimeout(ro.t); ro.t = setTimeout(applyRo, 150); });
+});
+$("#ro-region").addEventListener("change", applyRo);
+$("#ro-sort").addEventListener("change", applyRo);
+$("#ro-http").addEventListener("change", applyRo);
+$("#ro-more").addEventListener("click", () => {
+  const first = ro.shown; moreRo();
+  const li = $("#ro-list").children[first]; li && li.querySelector("button")?.focus();
+});
+
+function favStation(st){
+  const isNew = addToLib(st.name.slice(0, 60), speakerUrl(st));
+  say(isNew ? `„${st.name}” a fost salvat la Posturile mele.` : `„${st.name}” era deja la Posturile mele.`, "ok");
+}
+
+/* =====================================================================
+   Player in browser (stil NeuroPlayer)
+   ===================================================================== */
+const player = {st:null, audio:null, playing:false, gen:0, viz:false, ctx:null, an:null, raf:0, bars:new Array(24).fill(0)};
+const aViz = new Audio(); aViz.crossOrigin = "anonymous"; aViz.preload = "none";
+const aPlain = new Audio(); aPlain.preload = "none";
+[aViz, aPlain].forEach(a => {
+  a.addEventListener("playing", () => { if (a === player.audio){ player.playing = true; plState(); } });
+  a.addEventListener("pause", () => { if (a === player.audio){ player.playing = false; plState(); } });
+  a.addEventListener("waiting", () => { if (a === player.audio) $("#pl-meta").textContent = "se încarcă…"; });
+});
+
+function tryUrl(a, url, ms){
+  return new Promise(res => {
+    let done = false;
+    const fin = v => { if (done) return; done = true; clearTimeout(t); a.removeEventListener("playing", ok); a.removeEventListener("error", bad); res(v); };
+    const ok = () => fin(true), bad = () => fin(false);
+    const t = setTimeout(() => fin(false), ms);
+    a.addEventListener("playing", ok); a.addEventListener("error", bad);
+    a.src = url; a.play().catch(() => {});
+  });
+}
+function silence(a){ try { a.pause(); a.removeAttribute("src"); a.load(); } catch(_) {} }
+
+function setupViz(){
+  if (player.ctx) return true;
+  try {
+    player.ctx = new (window.AudioContext || window.webkitAudioContext)();
+    player.an = player.ctx.createAnalyser(); player.an.fftSize = 64; player.an.smoothingTimeConstant = .75;
+    player.ctx.createMediaElementSource(aViz).connect(player.an);
+    player.an.connect(player.ctx.destination);
+    return true;
+  } catch(_) { return false; }
+}
+
+async function playStation(st){
+  const gen = ++player.gen;
+  closeMenu();
+  silence(aViz); silence(aPlain);
+  player.st = st; player.audio = null; player.playing = false;
+  showPlayer(st, "se conectează…");
+  markLive();
+  const vol = +$("#pl-vol").value / 100;
+  aViz.volume = aPlain.volume = vol;
+  if (setupViz()) player.ctx.resume().catch(() => {});
+  for (const url of browserUrls(st)){
+    if (player.ctx && await tryUrl(aViz, url, 6000)){
+      if (gen !== player.gen){ silence(aViz); return; }
+      player.audio = aViz; player.viz = true; break;
+    }
+    silence(aViz);
+    if (gen !== player.gen) return;
+    if (await tryUrl(aPlain, url, 9000)){
+      if (gen !== player.gen){ silence(aPlain); return; }
+      player.audio = aPlain; player.viz = false; break;
+    }
+    silence(aPlain);
+    if (gen !== player.gen) return;
+  }
+  if (gen !== player.gen) return;
+  if (!player.audio){
+    $("#pl-live").className = "live off"; $("#pl-live").textContent = "OFF";
+    $("#pl-meta").textContent = "nu se poate asculta în browser";
+    say(`„${st.name}” nu se poate asculta în browser (de obicei pentru că postul are doar link http). Pe boxă poate merge: apasă „Ascultă pe boxă”.`, "err");
+    player.playing = false; plState(); return;
+  }
+  player.playing = true; plState();
+  say(`Cântă „${st.name}”. Dacă îți place, apasă „Pune pe buton…”.`, "ok");
+  if ("mediaSession" in navigator){
+    try {
+      navigator.mediaSession.metadata = new MediaMetadata({title: st.name, artist: "Radio live", album: st.state || "România",
+        artwork: st.favicon ? [{src: st.favicon.replace(/^http:/i, "https:")}] : []});
+      navigator.mediaSession.setActionHandler("pause", () => togglePlayer());
+      navigator.mediaSession.setActionHandler("play", () => togglePlayer());
+    } catch(_) {}
+  }
+}
+
+function showPlayer(st, meta){
+  const p = $("#player"); p.hidden = false;
+  const logo = $("#pl-logo"); logo.replaceWith(Object.assign(logoNode(st, "pl-logo"), {id:"pl-logo"}));
+  $("#pl-name").textContent = st.name;
+  $("#pl-meta").textContent = meta || "";
+  $("#pl-live").className = "live"; $("#pl-live").textContent = "LIVE";
+  startViz();
+}
+function plState(){
+  const st = player.st; if (!st) return;
+  $("#pl-toggle").textContent = player.playing ? "Pauză" : "Pornește";
+  if (player.audio){
+    $("#pl-live").className = "live" + (player.playing ? "" : " off");
+    $("#pl-live").textContent = player.playing ? "LIVE" : "PAUZĂ";
+    $("#pl-meta").textContent = [st.bitrate ? st.bitrate + " kbps" : "", st.codec, st.state].filter(Boolean).join(" · ") || "radio live";
+  }
+  markLive();
+}
+function togglePlayer(){
+  const a = player.audio;
+  if (!a){ if (player.st) playStation(player.st); return; }
+  if (a.paused){ const src = a.src; a.src = src; a.play().catch(() => {}); player.ctx && player.ctx.resume(); }   // reluare de la "live"
+  else a.pause();
+}
+function stopPlayer(){
+  player.gen++; silence(aViz); silence(aPlain);
+  player.audio = null; player.playing = false;
+  const st = player.st; player.st = null;
+  $("#player").hidden = true; cancelAnimationFrame(player.raf);
+  markLive();
+  if (st) say(`Am oprit „${st.name}”.`);
+}
+
+/* vizualizator: bare subtiri; daca stream-ul nu permite analiza, animatie discreta */
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+function startViz(){
+  cancelAnimationFrame(player.raf);
+  const cv = $("#pl-viz"), g = cv.getContext("2d");
+  const data = new Uint8Array(32);
+  const draw = () => {
+    const W = cv.width, H = cv.height, n = player.bars.length, bw = W / n;
+    g.clearRect(0, 0, W, H);
+    if (player.playing && player.viz && player.an){
+      player.an.getByteFrequencyData(data);
+      for (let i = 0; i < n; i++) player.bars[i] = data[Math.min(31, Math.floor(i * 1.25))] / 255;
+    } else if (player.playing && !reduceMotion){
+      const t = performance.now() / 1000;
+      for (let i = 0; i < n; i++){
+        const target = .25 + .35 * Math.abs(Math.sin(t * (1.3 + i * .17) + i)) * (1 - i / n * .5);
+        player.bars[i] += (target - player.bars[i]) * .15;
+      }
+    } else for (let i = 0; i < n; i++) player.bars[i] *= .85;
+    for (let i = 0; i < n; i++){
+      const h = Math.max(2, player.bars[i] * (H - 4));
+      g.fillStyle = i / n > .8 ? "#F0B658" : "#3FCB93";
+      g.fillRect(i * bw + 1.5, H - 2 - h, bw - 3, h);
+    }
+    player.raf = requestAnimationFrame(draw);
+  };
+  draw();
+}
+
+$("#pl-toggle").addEventListener("click", togglePlayer);
+$("#pl-close").addEventListener("click", stopPlayer);
+$("#pl-vol").addEventListener("input", e => { aViz.volume = aPlain.volume = +e.target.value / 100; });
+$("#pl-box").addEventListener("click", e => {
+  const st = player.st; if (!st) return;
+  listen({name: st.name.slice(0, 40), url: speakerUrl(st)}, e.currentTarget);
+});
+$("#pl-fav").addEventListener("click", () => player.st && favStation(player.st));
+$("#pl-assign").addEventListener("click", e => player.st && openMenu(e.currentTarget, player.st));
+
+/* =====================================================================
+   Meniul "Pune pe buton"
+   ===================================================================== */
+let menuAnchor = null;
+function openMenu(anchor, st){
+  if (menuAnchor === anchor){ closeMenu(); return; }
+  closeMenu();
+  const m = $("#menu"); m.textContent = "";
+  m.setAttribute("aria-label", `Alege butonul pentru ${st.name}`);
+  m.append(el("p", {text:`Pune „${st.name}” pe butonul:`, "aria-hidden":"true"}));
+  cfg.presets.forEach((p, i) => {
+    m.append(el("button", {type:"button", role:"menuitem", tabindex:"-1",
+      onclick: () => { closeMenu(true); assignStation(st, i); }},
+      el("span", {class:"cap", "aria-hidden":"true", text:String(i+1)}),
+      el("span", {}, el("strong", {text:`Butonul ${i+1}`}), el("br"),
+        el("span", {class:"cur" + (p.name ? "" : " none"), text: p.name ? `acum: ${p.name}` : "gol"}))));
+  });
+  m.hidden = false;
+  menuAnchor = anchor; anchor.setAttribute("aria-expanded", "true");
+  const r = anchor.getBoundingClientRect(), mh = m.offsetHeight, mw = m.offsetWidth;
+  const top = r.bottom + 6 + mh > innerHeight ? Math.max(8, r.top - mh - 6) : r.bottom + 6;
+  m.style.top = top + "px";
+  m.style.left = Math.max(8, Math.min(innerWidth - mw - 8, r.right - mw)) + "px";
+  m.querySelector("[role=menuitem]").focus();
+}
+function closeMenu(keepFocus){
+  const m = $("#menu"); if (m.hidden) return;
+  m.hidden = true;
+  if (menuAnchor){ menuAnchor.setAttribute("aria-expanded", "false"); if (!keepFocus) menuAnchor.focus(); }
+  menuAnchor = null;
+}
+$("#menu").addEventListener("keydown", e => {
+  const items = [...$("#menu").querySelectorAll("[role=menuitem]")];
+  const i = items.indexOf(document.activeElement);
+  let j = null;
+  if (e.key === "ArrowDown") j = (i + 1) % items.length;
+  if (e.key === "ArrowUp") j = (i - 1 + items.length) % items.length;
+  if (e.key === "Home") j = 0;
+  if (e.key === "End") j = items.length - 1;
+  if (/^[1-6]$/.test(e.key)){ e.preventDefault(); items[+e.key - 1].click(); return; }
+  if (j !== null){ e.preventDefault(); items[j].focus(); }
+  if (e.key === "Escape"){ e.preventDefault(); closeMenu(); }
+  if (e.key === "Tab") closeMenu(true);
+});
+document.addEventListener("pointerdown", e => {
+  if (!$("#menu").hidden && !$("#menu").contains(e.target) && e.target !== menuAnchor) closeMenu(true);
+});
+addEventListener("resize", () => closeMenu(true));
+
+async function assignStation(st, i){
+  const url = speakerUrl(st);
+  cfg.presets[i] = {name: st.name.slice(0, 40), url};
+  syncPreset(i); persist(); renderKeys();
+  const badgeEl = $(`#p${i+1}-state`);
+  if (!$("#ip").value.trim()){
+    badge(badgeEl, "Pregătit. Nu e încă pe boxă", "info");
+    say(`„${st.name}” e pregătit pentru butonul ${i+1}. Conectează boxa sus, apoi apasă „Salvează pe butonul ${i+1}”.`, "ok");
+    return;
+  }
+  await store(i, null);
+}
+
 /* ---------- ghid ---------- */
 /* Comanda de configurare, cu IP-ul completat. Browserul nu poate deschide
    portul 17000 (TCP brut), asa ca o ruleaza utilizatorul o singura data. */
@@ -1224,9 +1706,9 @@ function envCheck(){
     cfg = st.cfg;
     $("#ip").value = cfg.ip || "";
     renderPresets(); renderKeys(); renderLib(); renderSetup(); envCheck();
+    loadRo();
     if (st.first){
-      selectTab($("#t-gd"));
-      say("Bun venit! Dacă boxa nu e încă pe Wi-Fi, urmează Ghidul de configurare de mai jos.");
+      say("Bun venit! Prima dată pe boxa asta? Începe cu fila „Ghid de configurare” de mai jos.");
     } else if (cfg.ip){
       connect($("#connect"));
     }
