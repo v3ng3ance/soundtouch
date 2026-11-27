@@ -1,0 +1,1237 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Posturi radio SoundTouch</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20x%3D%223%22%20y%3D%2211%22%20width%3D%2258%22%20height%3D%2242%22%20rx%3D%2212%22%20fill%3D%22%23262D34%22/%3E%3Cg%20fill%3D%22%235B6670%22%3E%3Ccircle%20cx%3D%2219%22%20cy%3D%2225%22%20r%3D%225%22/%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2225%22%20r%3D%225%22/%3E%3Ccircle%20cx%3D%2245%22%20cy%3D%2225%22%20r%3D%225%22/%3E%3Ccircle%20cx%3D%2219%22%20cy%3D%2239%22%20r%3D%225%22/%3E%3Ccircle%20cx%3D%2245%22%20cy%3D%2239%22%20r%3D%225%22/%3E%3C/g%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2239%22%20r%3D%225%22%20fill%3D%22%233FCB93%22/%3E%3C/svg%3E" type="image/svg+xml">
+<style>
+:root{
+  --bg:#E4E7EA; --panel:#FAFBFB; --sunk:#EEF0F2; --ink:#1B2127; --muted:#4F5A65;
+  --line:#C3CAD1; --strip:#262D34; --strip-2:#303840; --key-ink:#F3F5F6; --key-dim:#9AA5AF;
+  --led:#0A7A57; --led-soft:#DCF0E7; --led-glow:#3FCB93;
+  --warn:#7E4C00; --warn-soft:#FBEFD6; --err:#A8231C; --err-soft:#FBE3E1;
+  --focus:#1B5FD1; --r-s:8px; --r-l:16px;
+  --font:"Segoe UI Variable Text","Segoe UI",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Ubuntu,"Noto Sans",Roboto,sans-serif;
+  --font-disp:"Segoe UI Variable Display","Segoe UI",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Ubuntu,"Noto Sans",sans-serif;
+  --mono:"Cascadia Mono",Consolas,"SF Mono",Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#14181C; --panel:#1D2227; --sunk:#171B1F; --ink:#E8EBEE; --muted:#A7B1BB;
+  --line:#38414A; --strip:#0D1013; --strip-2:#1A1F24; --key-ink:#F3F5F6; --key-dim:#8C97A1;
+  --led:#46D39B; --led-soft:#153828; --warn:#F0B658; --warn-soft:#3A2B10;
+  --err:#FF9189; --err-soft:#3E1B18; --focus:#86B4FF;
+}}
+:root[data-theme="dark"]{
+  --bg:#14181C; --panel:#1D2227; --sunk:#171B1F; --ink:#E8EBEE; --muted:#A7B1BB;
+  --line:#38414A; --strip:#0D1013; --strip-2:#1A1F24; --key-ink:#F3F5F6; --key-dim:#8C97A1;
+  --led:#46D39B; --led-soft:#153828; --warn:#F0B658; --warn-soft:#3A2B10;
+  --err:#FF9189; --err-soft:#3E1B18; --focus:#86B4FF;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{font-size:100%;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.5 var(--font)}
+.wrap{max-width:1180px;margin:0 auto;padding:1.25rem clamp(1rem,3vw,2rem) 3rem}
+a{color:var(--focus)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:4px}
+.skip{position:absolute;left:-999px;top:0;background:var(--panel);padding:.6rem 1rem;z-index:10}
+.skip:focus{left:1rem;top:1rem}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* antet */
+header.top{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:1.25rem}
+.brand{display:flex;align-items:center;gap:.8rem;margin-right:auto}
+.brand img{width:48px;height:48px}
+.brand h1{font:600 clamp(1.35rem,2.4vw,1.75rem)/1.15 var(--font-disp);margin:0;letter-spacing:-.01em}
+.brand p{margin:.1rem 0 0;color:var(--muted);font-size:.9rem}
+.tools{display:flex;gap:.5rem;flex-wrap:wrap}
+
+/* butoane si campuri */
+.btn{font:600 .95rem/1.2 var(--font);min-height:44px;padding:.6rem 1rem;border-radius:var(--r-s);
+  border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;gap:.45rem;text-decoration:none}
+.btn:hover{border-color:var(--muted)}
+.btn.primary{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+.btn.primary:hover{filter:brightness(1.15)}
+.btn.quiet{background:transparent;border-color:transparent;color:var(--muted)}
+.btn.quiet:hover{color:var(--ink);border-color:var(--line)}
+.btn.danger{color:var(--err)}
+.btn[aria-busy="true"]{opacity:.65;cursor:progress}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+label.f{display:block;font-weight:600;font-size:.9rem;margin:.1rem 0 .3rem}
+.hint{color:var(--muted);font-size:.85rem;margin:.25rem 0 0}
+input[type=text],input[type=url],input[type=search],select{
+  width:100%;min-height:44px;padding:.55rem .7rem;font:1rem/1.3 var(--font);color:var(--ink);
+  background:var(--sunk);border:1px solid var(--line);border-radius:var(--r-s)}
+input:focus-visible,select:focus-visible{outline-offset:0;background:var(--panel)}
+input::placeholder{color:var(--muted);opacity:.8}
+
+/* panou boxa */
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-l);padding:1.1rem 1.25rem}
+.device{display:grid;grid-template-columns:minmax(220px,300px) auto 1fr;gap:1rem 1.5rem;align-items:end}
+.device .actions{display:flex;gap:.5rem;flex-wrap:wrap}
+.device .conn{justify-self:end;text-align:right}
+.pill{display:inline-flex;align-items:center;gap:.5rem;font-weight:600;padding:.35rem .8rem;border-radius:999px;
+  background:var(--sunk);border:1px solid var(--line);font-size:.9rem}
+.dot{width:.65rem;height:.65rem;border-radius:50%;background:var(--key-dim);flex:none}
+.pill.on .dot{background:var(--led)}
+.pill.on{border-color:var(--led)}
+.nowline{margin:.4rem 0 0;color:var(--muted);font-size:.9rem}
+.nowline strong{color:var(--ink)}
+
+.diag{margin-top:1rem;border-radius:12px;padding:.9rem 1.1rem;display:flex;gap:1rem;align-items:center;flex-wrap:wrap}
+.diag:empty{display:none}
+.diag.bad{background:var(--warn-soft);border:1px solid var(--warn)}
+.diag.good{background:var(--led-soft);color:var(--led);padding:.55rem 1rem;font-weight:600;font-size:.9rem}
+.diag .msg{flex:1 1 320px;margin:0}
+.diag .msg strong{display:block;margin-bottom:.15rem}
+.import{margin-top:1rem;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.import summary{cursor:pointer;font-weight:600;padding:.8rem 1rem;min-height:44px}
+.import .body{padding:0 1rem 1rem}
+.import textarea{width:100%;min-height:9rem;font:.9rem/1.5 var(--mono);color:var(--ink);background:var(--sunk);
+  border:1px solid var(--line);border-radius:var(--r-s);padding:.6rem .7rem;resize:vertical}
+
+/* banda cu cele 6 taste - elementul principal */
+.strip{margin-top:1.25rem;background:linear-gradient(var(--strip-2),var(--strip));border-radius:var(--r-l);
+  padding:1.1rem 1.25rem 1.2rem;color:var(--key-ink)}
+.strip-head{display:flex;align-items:baseline;gap:1rem;flex-wrap:wrap;margin-bottom:.9rem}
+.strip-head h2{font:600 1.1rem/1.2 var(--font-disp);margin:0}
+.strip-head p{margin:0;color:var(--key-dim);font-size:.88rem}
+.strip-ctl{margin-left:auto;display:flex;align-items:center;gap:.9rem;flex-wrap:wrap}
+.strip-ctl label{font-size:.88rem;color:var(--key-dim)}
+.strip input[type=range]{width:min(220px,40vw);accent-color:var(--led-glow);height:44px;vertical-align:middle}
+.strip output{font-variant-numeric:tabular-nums;min-width:2.5ch;display:inline-block;font-weight:600}
+.strip .btn{background:transparent;color:var(--key-ink);border-color:#4A545E}
+.strip .btn:hover{border-color:var(--key-ink)}
+.strip :focus-visible{outline-color:#86B4FF}
+.keys{display:grid;grid-template-columns:repeat(6,1fr);gap:.7rem;list-style:none;margin:0;padding:0}
+.key{width:100%;min-height:84px;border-radius:12px;border:1px solid #47515B;cursor:pointer;
+  background:linear-gradient(#3A434C,#2C343B);color:var(--key-ink);box-shadow:inset 0 1px 0 #56616B,0 2px 0 #0A0C0E;
+  display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;padding:.55rem .7rem;text-align:left;
+  font:inherit;position:relative}
+.key:hover{background:linear-gradient(#434D57,#323A42)}
+.key:active{transform:translateY(1px);box-shadow:inset 0 1px 0 #56616B}
+.key .n{font:600 1.6rem/1 var(--font-disp);font-variant-numeric:tabular-nums}
+.key .t{font-size:.8rem;color:#C9D0D6;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+.key .t.none{color:var(--key-dim);font-style:italic}
+.key .led{position:absolute;top:.65rem;right:.7rem;width:.55rem;height:.55rem;border-radius:50%;background:#4B555F}
+.key.live .led{background:var(--led-glow);box-shadow:0 0 0 3px rgba(63,203,147,.25)}
+.key.live{border-color:var(--led-glow)}
+
+/* cardurile de preset */
+h2.sec{font:600 1.25rem/1.2 var(--font-disp);margin:2rem 0 .3rem}
+p.sec-sub{margin:0 0 1rem;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+fieldset.preset{margin:0;border:1px solid var(--line);border-radius:var(--r-l);background:var(--panel);
+  padding:1rem 1.1rem 1.1rem;display:flex;flex-direction:column;gap:.7rem;min-width:0}
+fieldset.preset legend{display:flex;align-items:center;gap:.6rem;font-weight:600;padding:0 .3rem;margin-left:-.3rem}
+.cap{display:inline-grid;place-items:center;width:2rem;height:2rem;border-radius:7px;background:var(--strip);
+  color:var(--key-ink);font:600 1rem/1 var(--font-disp)}
+.preset .row{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:auto}
+.preset .row .btn{flex:1 1 auto}
+.badge{display:inline-flex;align-items:center;gap:.4rem;font-size:.85rem;font-weight:600;padding:.25rem .6rem;border-radius:6px;
+  margin:0;min-height:1.9rem;width:fit-content}
+.badge:empty{display:none}
+.badge.ok{background:var(--led-soft);color:var(--led)}
+.badge.warn{background:var(--warn-soft);color:var(--warn)}
+.badge.err{background:var(--err-soft);color:var(--err)}
+.badge.info{background:var(--sunk);color:var(--muted)}
+.saveall{display:flex;justify-content:flex-end;margin-top:1rem}
+
+/* file */
+.tabs{margin-top:2.25rem}
+[role=tablist]{display:flex;gap:.25rem;border-bottom:1px solid var(--line);flex-wrap:wrap}
+[role=tab]{font:600 1rem/1.2 var(--font);min-height:48px;padding:.7rem 1.1rem;background:none;border:0;color:var(--muted);
+  cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1px}
+[role=tab][aria-selected=true]{color:var(--ink);border-bottom-color:var(--ink)}
+[role=tab]:hover{color:var(--ink)}
+[role=tabpanel]{padding:1.25rem 0}
+.addform{display:grid;grid-template-columns:minmax(160px,1fr) minmax(240px,2.2fr) auto;gap:.75rem;align-items:end}
+.list{list-style:none;margin:1.25rem 0 0;padding:0;display:flex;flex-direction:column;gap:.6rem}
+.item{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:.8rem 1rem;
+  display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.6rem 1rem;align-items:center}
+.item .meta{min-width:0}
+.item .name{font-weight:600;margin:0}
+.item .url{margin:.1rem 0 0;color:var(--muted);font-size:.85rem;overflow-wrap:anywhere}
+.item .acts{display:flex;gap:.4rem;flex-wrap:wrap;align-items:center;justify-content:flex-end}
+.item .acts select{width:auto;min-width:9.5rem}
+.empty{border:1px dashed var(--line);border-radius:12px;padding:1.25rem;color:var(--muted);text-align:center}
+.searchform{display:flex;gap:.75rem;align-items:end;flex-wrap:wrap}
+.searchform .q{flex:1 1 260px}
+.check{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;font-weight:600;font-size:.95rem;cursor:pointer}
+.check input{width:1.25rem;height:1.25rem;accent-color:var(--ink)}
+.results-note{margin:1rem 0 0;color:var(--muted)}
+
+/* ghid */
+.guide{max-width:72ch}
+.guide h3{font:600 1.1rem/1.3 var(--font-disp);margin:1.6rem 0 .5rem}
+.guide h3:first-child{margin-top:0}
+.guide ol,.guide ul{padding-left:1.4rem;margin:.3rem 0}
+.guide li{margin:.3rem 0}
+.guide p{margin:.4rem 0}
+.guide kbd{font:600 .85em/1 var(--mono);background:var(--sunk);border:1px solid var(--line);border-bottom-width:2px;
+  border-radius:5px;padding:.15em .4em}
+pre.cmds{font:.88rem/1.6 var(--mono);background:var(--sunk);border:1px solid var(--line);border-radius:10px;
+  padding:.8rem 1rem;overflow-x:auto;white-space:pre;margin:.6rem 0}
+.guide .btns{display:flex;gap:.5rem;flex-wrap:wrap;margin:.6rem 0}
+.note{border-left:4px solid var(--warn);background:var(--warn-soft);padding:.6rem .9rem;border-radius:0 8px 8px 0;margin:.6rem 0}
+
+/* bara de stare */
+.status{position:sticky;bottom:0;margin-top:2rem;background:var(--panel);border:1px solid var(--line);border-radius:12px;
+  padding:.75rem 1rem;display:flex;align-items:center;gap:.7rem;box-shadow:0 -6px 18px rgba(0,0,0,.06)}
+.status .dot{background:var(--muted)}
+.status.ok .dot{background:var(--led)}
+.status.err{border-color:var(--err)}
+.status.err .dot{background:var(--err)}
+.status.busy .dot{background:var(--focus);animation:pulse 1s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.3}}
+footer{margin-top:1.5rem;display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;color:var(--muted);font-size:.85rem}
+
+@media (max-width:980px){
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .device{grid-template-columns:1fr auto}
+  .device .conn{grid-column:1/-1;justify-self:start;text-align:left}
+}
+@media (max-width:640px){
+  .grid{grid-template-columns:1fr}
+  .keys{grid-template-columns:repeat(3,1fr)}
+  .device{grid-template-columns:1fr}
+  .addform{grid-template-columns:1fr}
+  .item{grid-template-columns:1fr}
+  .item .acts{justify-content:flex-start}
+  .strip-ctl{margin-left:0}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (forced-colors:active){.key,.btn,.pill,.badge{border:1px solid CanvasText}.key.live .led,.dot{forced-color-adjust:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#butoane">Sari la butoanele boxei</a>
+<div class="wrap">
+<header class="top">
+  <div class="brand">
+    <img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20x%3D%223%22%20y%3D%2211%22%20width%3D%2258%22%20height%3D%2242%22%20rx%3D%2212%22%20fill%3D%22%23262D34%22/%3E%3Cg%20fill%3D%22%235B6670%22%3E%3Ccircle%20cx%3D%2219%22%20cy%3D%2225%22%20r%3D%225%22/%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2225%22%20r%3D%225%22/%3E%3Ccircle%20cx%3D%2245%22%20cy%3D%2225%22%20r%3D%225%22/%3E%3Ccircle%20cx%3D%2219%22%20cy%3D%2239%22%20r%3D%225%22/%3E%3Ccircle%20cx%3D%2245%22%20cy%3D%2239%22%20r%3D%225%22/%3E%3C/g%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2239%22%20r%3D%225%22%20fill%3D%22%233FCB93%22/%3E%3C/svg%3E" alt="" width="48" height="48">
+    <div>
+      <h1>Posturi radio SoundTouch</h1>
+      <p>Programezi butoanele 1–6 ale boxei cu posturile tale, fără aplicația oficială.</p>
+    </div>
+  </div>
+  <div class="tools" role="group" aria-label="Afișare">
+    <button class="btn quiet" id="smaller" aria-label="Micșorează textul">A−</button>
+    <button class="btn quiet" id="bigger" aria-label="Mărește textul">A+</button>
+    <button class="btn quiet" id="theme" aria-pressed="false">Temă întunecată</button>
+  </div>
+</header>
+
+<main>
+<section class="panel" aria-labelledby="boxa-h">
+  <h2 id="boxa-h" class="vh">Boxa</h2>
+  <div class="device">
+    <div>
+      <label class="f" for="ip">Adresa IP a boxei</label>
+      <input type="text" id="ip" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="ex. 192.168.1.40" aria-describedby="ip-hint">
+      <p class="hint" id="ip-hint">Apare pe ecranul boxei (vezi Ghidul, pasul 2) sau apasă „Găsește boxa”.</p>
+    </div>
+    <div class="actions" style="margin-bottom:1.6rem">
+      <button class="btn" id="discover">Găsește boxa</button>
+      <button class="btn primary" id="connect">Conectează</button>
+    </div>
+    <div class="conn" style="margin-bottom:1.6rem">
+      <span class="pill" id="pill"><span class="dot" aria-hidden="true"></span><span id="pill-t">Neconectat</span></span>
+      <p class="nowline" id="now" aria-live="polite"></p>
+    </div>
+  </div>
+  <div class="diag" id="diag" aria-live="polite"></div>
+  <div class="diag" id="envnote"></div>
+</section>
+
+<section class="strip" aria-labelledby="strip-h">
+  <div class="strip-head">
+    <h2 id="strip-h">Butoanele boxei</h2>
+    <p>Apasă un buton ca să pornești presetul, exact ca pe boxă.</p>
+    <div class="strip-ctl">
+      <label for="vol">Volum</label>
+      <input type="range" id="vol" min="0" max="100" value="30">
+      <output id="vol-o" for="vol">30</output>
+      <button class="btn" id="power">Pornește / oprește</button>
+    </div>
+  </div>
+  <ul class="keys" id="keys"></ul>
+</section>
+
+<h2 class="sec" id="butoane" tabindex="-1">Ce e pe fiecare buton</h2>
+<p class="sec-sub">Scrie numele și link-ul postului, ascultă-l, apoi salvează-l pe buton.</p>
+<div class="grid" id="presets"></div>
+<div class="saveall"><button class="btn" id="saveall">Salvează toate butoanele completate</button></div>
+
+<section class="tabs" aria-label="Posturi și ajutor">
+  <div role="tablist" aria-label="Secțiuni">
+    <button role="tab" id="t-lib" aria-controls="p-lib" aria-selected="true">Posturile mele</button>
+    <button role="tab" id="t-src" aria-controls="p-src" aria-selected="false" tabindex="-1">Caută posturi</button>
+    <button role="tab" id="t-gd" aria-controls="p-gd" aria-selected="false" tabindex="-1">Ghid de configurare</button>
+  </div>
+
+  <div role="tabpanel" id="p-lib" aria-labelledby="t-lib">
+    <form class="addform" id="addform">
+      <div><label class="f" for="add-name">Nume</label><input type="text" id="add-name" placeholder="ex. Radio Cluj"></div>
+      <div><label class="f" for="add-url">Link stream</label><input type="url" id="add-url" inputmode="url" spellcheck="false" placeholder="http://…" required></div>
+      <button class="btn primary" type="submit">Adaugă în listă</button>
+    </form>
+    <p class="hint">Poți păstra oricâte posturi aici și le muți pe butoane când vrei.</p>
+    <details class="import">
+      <summary>Adaugă mai multe posturi deodată</summary>
+      <div class="body">
+        <label class="f" for="bulk">Lipește lista: câte un post pe rând, numele și apoi link-ul</label>
+        <textarea id="bulk" spellcheck="false" aria-describedby="bulk-hint" placeholder="Radio ZU	http://stream.radiozu.ro:8020/
+Pro FM	http://stream.profm.ro:8012/profm.mp3"></textarea>
+        <p class="hint" id="bulk-hint">Merge și copiat dintr-un tabel (Excel, Word, pagină web). Rândurile fără link sunt ignorate.</p>
+        <button class="btn primary" type="button" id="bulk-add" style="margin-top:.6rem">Adaugă posturile din listă</button>
+      </div>
+    </details>
+    <ul class="list" id="lib" aria-label="Posturile mele"></ul>
+  </div>
+
+  <div role="tabpanel" id="p-src" aria-labelledby="t-src" hidden>
+    <form class="searchform" id="searchform" role="search">
+      <div class="q"><label class="f" for="q">Numele postului</label>
+        <input type="search" id="q" placeholder="ex. Europa FM, jazz, Kiss" aria-describedby="q-hint"></div>
+      <label class="check"><input type="checkbox" id="ro" checked> Doar din România</label>
+      <button class="btn primary" type="submit">Caută</button>
+    </form>
+    <p class="hint" id="q-hint">Căutarea folosește radio-browser.info. Fiecare link e verificat, iar cele care merg apar primele.</p>
+    <p class="results-note" id="res-note" aria-live="polite"></p>
+    <ul class="list" id="results" aria-label="Rezultatele căutării"></ul>
+  </div>
+
+  <div role="tabpanel" id="p-gd" aria-labelledby="t-gd" hidden>
+    <div class="guide">
+      <h3>1. Conectează boxa la Wi-Fi</h3>
+      <p>Boxa vede doar rețele de 2,4 GHz. Dacă routerul folosește același nume pentru 2,4 și 5 GHz și conectarea nu merge, fă temporar o rețea separată pe 2,4 GHz.</p>
+      <ol>
+        <li>Pe boxă, ține apăsat simultan <kbd>2</kbd> și <kbd>Vol −</kbd> până apare „Hold for setup” și ledul Wi-Fi devine portocaliu.</li>
+        <li>De pe laptop sau telefon, conectează-te la rețeaua Wi-Fi „Bose SoundTouch …”.</li>
+        <li>Deschide pagina de configurare a boxei (butonul de mai jos).</li>
+        <li>Alege rețeaua ta, scrie parola și trimite. Bifa înseamnă conectat, X înseamnă eșec.</li>
+        <li>Scoate boxa din priză 30 de secunde. Pasul cu contul Bose se poate ignora.</li>
+        <li>Revino pe Wi-Fi-ul tău și apasă „Găsește boxa”.</li>
+      </ol>
+      <p class="note">Cât timp laptopul e conectat la rețeaua „Bose SoundTouch …” nu are internet, iar pagina aceasta nu poate căuta posturi. Adresa 192.0.2.1 se folosește doar pentru pasul de mai sus. Nu o scrie în câmpul „Adresa IP a boxei”.</p>
+      <div class="btns"><a class="btn" href="http://192.0.2.1" target="_blank" rel="noopener">Deschide pagina de configurare (192.0.2.1)</a></div>
+
+      <h3>2. Află adresa IP</h3>
+      <p>„Găsește boxa” caută în rețelele de acasă cele mai obișnuite (durează până la un minut). Mai rapid: ține apăsat <kbd>5</kbd> și <kbd>Vol −</kbd> circa 5 secunde, apoi cu <kbd>Vol −</kbd> mergi până la „IP Address”. O găsești și în lista de dispozitive din router.</p>
+
+      <h3>3. Configurarea inițială (o singură dată)</h3>
+      <p>Cloud-ul Bose a fost oprit în mai 2026. Pasul acesta îndreaptă boxa spre SoundPloy, un serviciu gratuit care îl înlocuiește, și activează sursa de radio pe internet. Boxa repornește de două ori, în circa 3 minute. Dacă ai rulat înainte varianta veche de configurare, rulează-l din nou: formatul s-a schimbat în iunie 2026.</p>
+      <p>Necesită firmware 27 sau mai nou. După conectare, pagina îți spune dacă boxa e pregătită (când boxa permite citirea).</p>
+      <p>Un browser nu are voie să trimită comenzile acestea, așa că le trimiți tu o singură dată. Comanda de mai jos are deja adresa boxei completată. Copiaz-o, lipește-o și apasă Enter.</p>
+      <div role="group" aria-label="Sistemul calculatorului" class="btns">
+        <button class="btn" type="button" id="os-mac" aria-pressed="true">Mac</button>
+        <button class="btn" type="button" id="os-win" aria-pressed="false">Windows</button>
+      </div>
+      <p id="os-how"></p>
+      <pre class="cmds" id="cmds" aria-label="Comanda de configurare" tabindex="0"></pre>
+      <div class="btns"><button class="btn primary" type="button" id="copy">Copiază comanda</button></div>
+      <p class="hint">Fereastra se poate închide după ce comanda se termină. Boxa repornește singură de două ori. Așteaptă circa 3 minute, apoi apasă „Conectează”.</p>
+
+      <h3>4. Programează butoanele</h3>
+      <ul>
+        <li>Fiecare card de mai sus corespunde butonului cu același număr de pe boxă.</li>
+        <li>„Ascultă” pornește postul pe boxă. „Salvează pe butonul N” îl fixează pe buton.</li>
+        <li>Dacă boxa refuză salvarea automată, postul rămâne pornit: ține apăsat butonul dorit pe boxă până piuie.</li>
+      </ul>
+
+      <h3>5. Când ceva nu merge</h3>
+      <ul>
+        <li><strong>HTTPS:</strong> boxa (firmware din 2013) de obicei nu redă link-uri https://. Caută varianta http:// a postului.</li>
+        <li><strong>Playlist (.m3u, .pls):</strong> folosește link-ul direct al stream-ului, nu lista.</li>
+        <li><strong>Eroarea 1005 la toate posturile:</strong> boxa nu are activată sursa de radio pe internet. Nu e o problemă de link. Rulează configurarea inițială (pasul 3), așteaptă 3 minute și apasă „Conectează”. Dacă boxa a avut vreodată reset din fabrică, configurarea nu ajunge: sursa trebuie readăugată o dată cu SoundCork, apoi SoundPloy funcționează.</li>
+        <li><strong>„Boxa nu răspunde” deși e pornită:</strong> folosește Chrome sau Edge pe calculator, pe același Wi-Fi cu boxa, și apasă „Permite” când browserul cere acces la dispozitivele din rețeaua locală. Dacă ai apăsat din greșeală „Blochează”, dă clic pe iconița din stânga adresei și permite din nou.</li>
+        <li><strong>Blocaj:</strong> ține apăsat <kbd>AUX</kbd> 15 secunde până se stinge ecranul. Nu se pierde nimic.</li>
+      </ul>
+      <p class="note">Evită resetul din fabrică (<kbd>1</kbd> + <kbd>Vol −</kbd>, 10 secunde) dacă ai altă variantă: poate șterge sursa de radio pe internet.</p>
+      <p>SoundPloy e un serviciu întreținut de altcineva. Dacă dispare, codul lui e public pe GitHub (gmuth/soundploy) și se poate găzdui pe alt server.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<div class="status" id="status" role="status" aria-live="polite"><span class="dot" aria-hidden="true"></span><span id="status-t">Pregătit.</span></div>
+<footer>
+  <span>Posturile se păstrează în acest browser. Pentru alt calculator, salvează-le într-un fișier.</span>
+  <span class="tools">
+    <button class="btn quiet" id="export" type="button">Salvează posturile în fișier</button>
+    <button class="btn quiet" id="import" type="button">Încarcă din fișier</button>
+    <input type="file" id="import-f" accept="application/json,.json" hidden>
+  </span>
+</footer>
+</div>
+
+<script>
+"use strict";
+const $ = s => document.querySelector(s);
+let cfg = {ip:"", presets:[], library:[]};
+let playingName = "";
+
+/* =====================================================================
+   Comunicarea cu boxa, direct din browser.
+   - Comenzile merg ca cereri "simple" (text/plain), fara preflight CORS.
+   - Daca boxa nu trimite antete CORS, raspunsurile nu se pot citi din
+     fetch; atunci starea vine prin WebSocket-ul boxei (port 8080, "gabbo").
+   - Chrome/Edge cer o data permisiunea pentru reteaua locala.
+   ===================================================================== */
+const PORT = 8090, WS_PORT = 8080;
+const STATION_URL = "http://soundploy.gmuth.de/v2/orion/station";
+const SETUP_LINES = ['envswitch boseurls set ";curl soundploy.gmuth.de/v2_install|sh" ;', "sys reboot"];
+const LOCAL = {targetAddressSpace: "local"};
+const SETUP_NET = "192.0.2.1";
+
+const ERR_1005 = "Boxa nu are activată sursa de radio pe internet (eroarea 1005). Link-urile nu sunt problema: vezi Ghidul, pasul 3.";
+const errUnreachable = ip => new Error(`Boxa nu răspunde la ${ip}. Verifică dacă e pornită, dacă laptopul e pe același Wi-Fi și dacă ai permis accesul la rețeaua locală (Chrome/Edge). După o repornire adresa se poate schimba.`);
+
+const dev = {ip:"", mode:null, ws:null, wsOk:false, deviceID:"", np:null, vol:null, presets:null, waiters:[], reqId:0};
+
+function xml(text){
+  const d = new DOMParser().parseFromString(text, "application/xml");
+  return d.querySelector("parsererror") ? null : d;
+}
+function xmlError(doc){
+  if (!doc) return null;
+  const errs = [...doc.querySelectorAll("error")];
+  if (!errs.length) return null;
+  return errs.map(e => e.getAttribute("value") === "1005" ? ERR_1005
+    : `${e.getAttribute("name") || ""} (${e.getAttribute("value") || ""}) ${e.textContent || ""}`.trim()).join("\n");
+}
+
+async function fetchT(url, opts, ms){
+  const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), ms || 6000);
+  // Chrome verifica spatiul de adrese declarat: 127.x e "loopback", restul retelei de acasa "local".
+  const space = /^http:\/\/127\./.test(url) ? {targetAddressSpace:"loopback"} : LOCAL;
+  try { return await fetch(url, {...space, cache:"no-store", ...opts, signal:ctl.signal}); }
+  finally { clearTimeout(t); }
+}
+
+/* Afla daca boxa raspunde si daca ii putem citi raspunsurile. */
+async function probe(ip, ms){
+  const url = `http://${ip}:${PORT}/info`;
+  try { const r = await fetchT(url, {}, ms); return {mode:"cors", text: await r.text()}; } catch(_) {}
+  try { await fetchT(url, {mode:"no-cors"}, ms); return {mode:"blind", text:null}; } catch(_) {}
+  return null;
+}
+
+async function ensureDev(ip){
+  if (ip === SETUP_NET) throw new Error("192.0.2.1 e doar pagina de configurare Wi-Fi a boxei, nu adresa ei în rețea.");
+  if (dev.ip === ip && dev.mode) return;
+  closeWs();
+  const p = await probe(ip);
+  if (!p) throw errUnreachable(ip);
+  Object.assign(dev, {ip, mode:p.mode, np:null, vol:null, presets:null, deviceID:""});
+  if (p.text){ const d = xml(p.text); dev.deviceID = d?.documentElement.getAttribute("deviceID") || ""; }
+  openWs(ip);
+}
+
+/* Citire: fetch normal daca boxa permite, altfel cerere prin WebSocket. */
+async function boxRead(ip, path){
+  await ensureDev(ip);
+  if (dev.mode === "cors"){
+    try {
+      const r = await fetchT(`http://${ip}:${PORT}${path}`);
+      const d = xml(await r.text());
+      const e = xmlError(d); if (e) throw new Error(e);
+      return d;
+    } catch(e){ if (!(e instanceof TypeError) && e.name !== "AbortError") throw e; }
+  }
+  return wsRequest(path);
+}
+
+/* Scriere: POST simplu. In modul "blind" nu vedem raspunsul. */
+async function boxPost(ip, path, body){
+  await ensureDev(ip);
+  const opts = {method:"POST", headers:{"Content-Type":"text/plain"}, body};
+  if (dev.mode === "cors"){
+    let r;
+    try { r = await fetchT(`http://${ip}:${PORT}${path}`, opts); }
+    catch(_) { dev.mode = null; throw errUnreachable(ip); }
+    const e = xmlError(xml(await r.text())); if (e) throw new Error(e);
+    return true;
+  }
+  try { await fetchT(`http://${ip}:${PORT}${path}`, {...opts, mode:"no-cors"}); }
+  catch(_) { dev.mode = null; throw errUnreachable(ip); }
+  return null;   // trimis, dar fara confirmare
+}
+
+/* ---------- WebSocket ---------- */
+function closeWs(){ try { dev.ws && dev.ws.close(); } catch(_) {} dev.ws = null; dev.wsOk = false; }
+function openWs(ip){
+  let ws;
+  try { ws = new WebSocket(`ws://${ip}:${WS_PORT}`, "gabbo"); } catch(_) { return; }
+  dev.ws = ws;
+  ws.onopen = () => { dev.wsOk = true; };
+  ws.onclose = () => { if (dev.ws === ws){ dev.wsOk = false; dev.ws = null; } };
+  ws.onmessage = ev => {
+    const d = xml(ev.data); if (!d) return;
+    const root = d.documentElement;
+    if (!dev.deviceID) dev.deviceID = root.getAttribute("deviceID") || "";
+    const np = d.querySelector("nowPlayingUpdated nowPlaying"); if (np){ dev.np = np; showNow(npInfo(np)); }
+    const vol = d.querySelector("volumeUpdated actualvolume"); if (vol){ dev.vol = +vol.textContent; setVolUi(dev.vol); }
+    const pr = d.querySelector("presetsUpdated presets"); if (pr) dev.presets = pr;
+    if (root.nodeName === "msg"){   // raspuns la o cerere trimisa de noi
+      const url = root.querySelector("header")?.getAttribute("url") || "";
+      const body = root.querySelector("body");
+      dev.waiters = dev.waiters.filter(w => {
+        if (w.url !== url) return true;
+        w.done(body && body.firstElementChild ? body : null); return false;
+      });
+    }
+  };
+}
+async function waitWs(ms){
+  const t0 = Date.now();
+  while (dev.ws && !dev.wsOk && Date.now() - t0 < ms) await wait(100);
+  return dev.wsOk;
+}
+async function wsRequest(path){
+  const url = path.replace(/^\//, "");
+  if (!await waitWs(2500)) return null;
+  return new Promise(res => {
+    const w = {url, done: body => { clearTimeout(t); res(body); }};
+    const t = setTimeout(() => { dev.waiters = dev.waiters.filter(x => x !== w); res(null); }, 3000);
+    dev.waiters.push(w);
+    try {
+      dev.ws.send(`<msg><header deviceID="${dev.deviceID}" url="${url}" method="GET"><request requestID="${++dev.reqId}"><info type="new"/></request></header></msg>`);
+    } catch(_) { res(null); }
+  });
+}
+
+/* ---------- formatul posturilor (SoundPloy v2) ---------- */
+function b64utf8(s){ return btoa(String.fromCharCode(...new TextEncoder().encode(s))); }
+function stationLocation(name, stream){
+  return STATION_URL + "?data=" + encodeURIComponent(b64utf8(JSON.stringify({name, streamUrl:stream})));
+}
+function streamFromLocation(loc){
+  try {
+    const u = new URL(loc);
+    const d = u.searchParams.get("data");
+    if (d){ const j = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(d), c => c.charCodeAt(0)))); return j.streamUrl || loc; }
+    return u.searchParams.get("streamUrl") || loc;
+  } catch(_) { return loc; }
+}
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&apos;"}[c]));
+function contentItem(name, stream){
+  return `<ContentItem source="LOCAL_INTERNET_RADIO" type="stationurl" location="${esc(stationLocation(name, stream))}" sourceAccount="" isPresetable="true"><itemName>${esc(name)}</itemName></ContentItem>`;
+}
+function npInfo(np){
+  if (!np) return null;
+  return {source: np.getAttribute("source") || "",
+    name: np.querySelector("stationName")?.textContent || np.querySelector("ContentItem itemName")?.textContent || "",
+    status: np.querySelector("playStatus")?.textContent || ""};
+}
+function presetsFrom(node){
+  const out = {};
+  if (!node) return out;
+  for (const p of node.querySelectorAll("preset")){
+    const ci = p.querySelector("ContentItem"); if (!ci) continue;
+    out[+p.getAttribute("id")] = {name: ci.querySelector("itemName")?.textContent || "",
+      url: streamFromLocation(ci.getAttribute("location") || ""), source: ci.getAttribute("source") || ""};
+  }
+  return out;
+}
+function setVolUi(v){ if (v == null || isNaN(v)) return; $("#vol").value = v; $("#vol-o").value = v; }
+
+/* ---------- cautare posturi (radio-browser.info are CORS) ---------- */
+const RB = ["https://de1.api.radio-browser.info", "https://fi1.api.radio-browser.info", "https://de2.api.radio-browser.info", "https://nl1.api.radio-browser.info"];
+async function radioSearch(q, ro){
+  const p = new URLSearchParams({hidebroken:"true", order:"clickcount", reverse:"true", limit:"60"});
+  if (q) p.set("name", q);
+  if (ro) p.set("countrycode", "RO");
+  if (!q && !ro) throw new Error("Scrie numele unui post.");
+  for (const base of RB){
+    try {
+      const r = await fetch(`${base}/json/stations/search?${p}`, {signal: AbortSignal.timeout(8000)});
+      if (!r.ok) continue;
+      const seen = new Set(), out = [];
+      for (const s of await r.json()){
+        const url = (s.url_resolved || s.url || "").trim();
+        if (!url || seen.has(url)) continue; seen.add(url);
+        out.push({name:(s.name || "").trim(), country:s.countrycode || "", codec:s.codec || "",
+          bitrate:s.bitrate || 0, url, ok: s.lastcheckok === 1});
+      }
+      out.sort((a,b) => (/^https:/i.test(a.url) - /^https:/i.test(b.url)) || (b.ok - a.ok));
+      return out;
+    } catch(_) {}
+  }
+  throw new Error("Căutarea nu răspunde acum. Verifică internetul și încearcă din nou.");
+}
+
+/* Verificare link din browser: playlist / https / se aude. */
+function checkStream(url){
+  if (/\.(m3u8?|pls|asx|xspf)(\?|$)/i.test(url)) return Promise.resolve("playlist");
+  return new Promise(res => {
+    const a = new Audio(); a.muted = true; a.preload = "auto";
+    let done = false;
+    const fin = v => { if (done) return; done = true; clearTimeout(t); a.removeAttribute("src"); a.load(); res(v); };
+    const t = setTimeout(() => fin(/^http:/i.test(url) ? "nu-verific" : "mort"), 9000);
+    a.addEventListener("playing", () => fin(/^https:/i.test(url) ? "HTTPS" : "OK"));
+    a.addEventListener("error", () => fin(/^http:/i.test(url) ? "nu-verific" : "mort"));
+    a.src = url;
+    a.play().catch(() => {});
+  });
+}
+
+/* ---------- gasire boxa: scanare retele uzuale ---------- */
+const SUBNETS = ["192.168.1", "192.168.0", "192.168.100", "192.168.2", "192.168.50", "192.168.88", "10.0.0", "10.0.1"];
+async function discover(onProgress){
+  for (const net of SUBNETS){
+    onProgress && onProgress(net);
+    const hosts = Array.from({length:254}, (_, i) => `${net}.${i+1}`);
+    let found = null, k = 0;
+    const worker = async () => {
+      while (k < hosts.length && !found){
+        const h = hosts[k++];
+        try { await fetchT(`http://${h}:${PORT}/info`, {mode:"no-cors"}, 1500); found = found || h; } catch(_) {}
+      }
+    };
+    await Promise.all(Array.from({length:48}, worker));
+    if (found) return [{ip:found, name:"SoundTouch"}];
+  }
+  return [];
+}
+
+/* ---------- pastrare locala ---------- */
+const KEY = "soundtouch-posturi-v1";
+function loadCfg(){
+  let c = null;
+  try { c = JSON.parse(localStorage.getItem(KEY) || "null"); } catch(_) {}
+  const first = !c;
+  c = c || {};
+  const presets = Array.from({length:6}, (_, i) => ({name:(c.presets?.[i]?.name) || "", url:(c.presets?.[i]?.url) || ""}));
+  const library = Array.isArray(c.library) ? c.library.filter(x => x && x.url).map(x => ({name:String(x.name || x.url), url:String(x.url)})) : [];
+  return {first, cfg:{ip: c.ip || "", presets, library}};
+}
+
+/* ---------- aceleasi operatii pe care le facea serverul Python ---------- */
+const API = {
+  async state(){ const r = loadCfg(); return {cfg:r.cfg, first:r.first}; },
+  async save(c){ try { localStorage.setItem(KEY, JSON.stringify(c)); } catch(_) {} return true; },
+  async discover(){ return discover(net => say(`Caut boxa în rețeaua ${net}.x…`, "busy")); },
+  async connect({ip}){
+    dev.mode = null; await ensureDev(ip);
+    const info = await boxRead(ip, "/info");
+    const name = info?.querySelector("name")?.textContent || "SoundTouch";
+    const pr = await boxRead(ip, "/presets");
+    const vol = await boxRead(ip, "/volume");
+    const np = await boxRead(ip, "/now_playing");
+    let diag = null;
+    if (info){
+      const fw = (info.querySelector("softwareVersion")?.textContent || "").split(" ")[0];
+      const major = parseInt(fw, 10);
+      const src = await boxRead(ip, "/sources");
+      const lir = src ? [...src.querySelectorAll("sourceItem")].find(s => s.getAttribute("source") === "LOCAL_INTERNET_RADIO") : undefined;
+      diag = {firmware: fw, firmware_ok: isNaN(major) ? null : major >= 27, lir: src ? !!lir : null};
+    }
+    const v = vol?.querySelector("actualvolume")?.textContent;
+    return {name, readable: !!(info || pr), presets: pr ? presetsFrom(pr) : null,
+      volume: v != null ? +v : dev.vol, now: npInfo(np?.querySelector("nowPlaying") || np?.documentElement || dev.np), diag};
+  },
+  async nowplaying({ip}){
+    const d = await boxRead(ip, "/now_playing");
+    return npInfo(d ? (d.querySelector("nowPlaying") || d.documentElement) : dev.np);
+  },
+  async play({ip, name, url}){ return boxPost(ip, "/select", contentItem(name, url)); },
+  async store({ip, n, name, url}){
+    if (!(n >= 1 && n <= 6)) throw new Error("Butonul trebuie să fie între 1 și 6.");
+    await boxPost(ip, "/select", contentItem(name, url));
+    await wait(2000);
+    let sent;
+    try { sent = await boxPost(ip, "/storePreset", `<preset id="${n}">${contentItem(name, url)}</preset>`); }
+    catch(e){ return {stored:false, reason:String(e.message || e)}; }
+    await wait(1200);
+    const pr = await boxRead(ip, "/presets");
+    const node = pr || dev.presets;
+    if (node){ const p = presetsFrom(node)[n]; return {stored: !!(p && p.name === name)}; }
+    return {stored: sent === null ? null : true};
+  },
+  async key({ip, key}){
+    const ok = new Set(["POWER", "PLAY_PAUSE", ...[1,2,3,4,5,6].map(i => `PRESET_${i}`)]);
+    if (!ok.has(key)) throw new Error("Tastă necunoscută.");
+    for (const st of ["press", "release"]) await boxPost(ip, "/key", `<key state="${st}" sender="Gabbo">${key}</key>`);
+    return true;
+  },
+  async volume({ip, volume}){
+    const v = Math.max(0, Math.min(100, +volume || 0));
+    await boxPost(ip, "/volume", `<volume>${v}</volume>`); return v;
+  },
+  async search({q, ro}){ return radioSearch(String(q || "").trim(), !!ro); },
+  async check({url}){ return checkStream(String(url || "")); },
+};
+
+function el(tag, attrs, ...kids){
+  const e = document.createElement(tag);
+  for (const [k,v] of Object.entries(attrs||{})){
+    if (v === null || v === undefined || v === false) continue;
+    if (k === "class") e.className = v;
+    else if (k.startsWith("on")) e.addEventListener(k.slice(2), v);
+    else if (k === "text") e.textContent = v;
+    else e.setAttribute(k, v === true ? "" : v);
+  }
+  for (const c of kids) if (c !== null && c !== undefined) e.append(c);
+  return e;
+}
+
+async function api(path, body){
+  const fn = API[path];
+  if (!fn) throw new Error("Operație necunoscută: " + path);
+  return fn(body || {});
+}
+
+function say(msg, kind){
+  const s = $("#status");
+  s.className = "status" + (kind ? " " + kind : "");
+  $("#status-t").textContent = msg;
+}
+function fail(e){ say(String(e.message || e).split("\n")[0], "err"); }
+
+async function busy(btn, fn){
+  if (btn){ btn.setAttribute("aria-busy","true"); btn.disabled = true; }
+  try { return await fn(); }
+  finally { if (btn){ btn.removeAttribute("aria-busy"); btn.disabled = false; } }
+}
+
+let saveT;
+function persist(){ clearTimeout(saveT); saveT = setTimeout(() => api("save", cfg).catch(fail), 400); }
+
+function needIp(){
+  const ip = $("#ip").value.trim();
+  if (!ip){ say("Scrie adresa IP a boxei sau apasă „Găsește boxa”.", "err"); $("#ip").focus(); return null; }
+  if (ip === "192.0.2.1"){
+    say("192.0.2.1 e doar pagina de configurare Wi-Fi a boxei. Termină configurarea în browser, revino pe Wi-Fi-ul de acasă și apasă „Găsește boxa”.", "err");
+    $("#ip").focus(); return null;
+  }
+  cfg.ip = ip; persist();
+  return ip;
+}
+
+function fixUrl(url){
+  url = (url || "").trim();
+  if (!url) return null;
+  if (!/^https?:\/\//i.test(url)) url = "http://" + url;
+  if (/^https:\/\//i.test(url)){
+    if (confirm("Link-ul începe cu https://, iar boxa de obicei nu îl poate reda.\n\nÎncerc aceeași adresă cu http://?\n(OK = da, Anulează = păstrez https)"))
+      url = "http://" + url.slice(8);
+  }
+  return url;
+}
+
+const wait = ms => new Promise(r => setTimeout(r, ms));
+function badge(node, text, kind){ node.textContent = text; node.className = "badge " + (kind||"info"); }
+
+/* ---------- banda cu taste ---------- */
+function renderKeys(){
+  const ul = $("#keys"); ul.textContent = "";
+  cfg.presets.forEach((p, i) => {
+    const name = p.name || "";
+    const live = playingName && name && playingName === name;
+    const b = el("button", {class:"key" + (live ? " live" : ""),
+      "aria-label": `Butonul ${i+1}: ${name || "gol"}${live ? ", cântă acum" : ""}`,
+      onclick: () => pressPreset(i, b)},
+      el("span", {class:"led", "aria-hidden":"true"}),
+      el("span", {class:"n", "aria-hidden":"true", text:String(i+1)}),
+      el("span", {class:"t" + (name ? "" : " none"), "aria-hidden":"true", text: name || "gol"}));
+    ul.append(el("li", {}, b));
+  });
+}
+
+async function pressPreset(i, btn){
+  const ip = needIp(); if (!ip) return;
+  await busy(btn, async () => {
+    try {
+      say(`Pornesc butonul ${i+1}…`, "busy");
+      await api("key", {ip, key:`PRESET_${i+1}`});
+      await wait(2500);
+      await refreshNow(ip);
+      say(`Butonul ${i+1} a fost apăsat.`, "ok");
+    } catch(e){ fail(e); }
+  });
+}
+
+/* ---------- carduri preset ---------- */
+function renderPresets(){
+  const g = $("#presets"); g.textContent = "";
+  cfg.presets.forEach((p, i) => {
+    const n = i+1;
+    const name = el("input", {type:"text", id:`p${n}-name`, value:p.name, placeholder:`Post ${n}`, autocomplete:"off"});
+    const url = el("input", {type:"url", id:`p${n}-url`, value:p.url, placeholder:"http://…", inputmode:"url", spellcheck:"false"});
+    const pick = el("select", {id:`p${n}-pick`});
+    const state = el("p", {class:"badge", id:`p${n}-state`, "aria-live":"polite"});
+    name.addEventListener("input", () => { p.name = name.value; persist(); renderKeys(); });
+    url.addEventListener("input", () => { p.url = url.value; persist(); state.textContent = ""; });
+    pick.addEventListener("change", () => {
+      const it = cfg.library[+pick.value]; if (!it) return;
+      p.name = name.value = it.name; p.url = url.value = it.url; persist(); renderKeys();
+      badge(state, "Preluat din listă. Nu e încă salvat pe buton.", "info");
+      pick.value = "";
+    });
+    const fs = el("fieldset", {class:"preset"},
+      el("legend", {}, el("span", {class:"cap", "aria-hidden":"true", text:String(n)}), `Butonul ${n}`),
+      el("div", {}, el("label", {class:"f", for:`p${n}-name`, text:"Nume"}), name),
+      el("div", {}, el("label", {class:"f", for:`p${n}-url`, text:"Link stream"}), url),
+      el("div", {}, el("label", {class:"f", for:`p${n}-pick`, text:"Sau alege din lista ta"}), pick),
+      state,
+      el("div", {class:"row"},
+        el("button", {class:"btn", type:"button", onclick: e => test(i, e.currentTarget)}, "Ascultă"),
+        el("button", {class:"btn primary", type:"button", onclick: e => store(i, e.currentTarget)}, `Salvează pe butonul ${n}`)));
+    g.append(fs);
+  });
+  fillPicks();
+}
+
+function fillPicks(){
+  cfg.presets.forEach((_, i) => {
+    const s = $(`#p${i+1}-pick`); if (!s) return;
+    s.textContent = "";
+    s.append(el("option", {value:"", text: cfg.library.length ? "Alege un post…" : "Lista ta e goală"}));
+    cfg.library.forEach((it, k) => s.append(el("option", {value:String(k), text:it.name})));
+    s.disabled = !cfg.library.length;
+  });
+}
+
+function syncPreset(i){
+  const p = cfg.presets[i];
+  $(`#p${i+1}-name`).value = p.name; $(`#p${i+1}-url`).value = p.url;
+}
+
+function prepare(i){
+  const p = cfg.presets[i];
+  const url = fixUrl(p.url);
+  if (!url){ say(`Butonul ${i+1} nu are link.`, "err"); $(`#p${i+1}-url`).focus(); return null; }
+  p.url = url; p.name = (p.name || "").trim() || `Post ${i+1}`;
+  syncPreset(i); persist(); renderKeys();
+  return p;
+}
+
+async function test(i, btn){
+  const ip = needIp(); if (!ip) return;
+  const p = prepare(i); if (!p) return;
+  const st = $(`#p${i+1}-state`);
+  await busy(btn, async () => {
+    try {
+      say(`Pornesc „${p.name}” pe boxă…`, "busy");
+      badge(st, "Se pornește…", "info");
+      await api("play", {ip, name:p.name, url:p.url});
+      await wait(6500);
+      const np = await refreshNow(ip);
+      if (!np || !np.source){
+        badge(st, "Trimis la boxă", "info");
+        say(`Am trimis „${p.name}” la boxă. Dacă se aude, salvează-l pe buton.`, "ok");
+      } else if (/PLAY|BUFFER/.test(np.status)){
+        badge(st, "Se aude pe boxă", "ok"); say(`„${p.name}” cântă. Dacă sună bine, salvează-l pe buton.`, "ok");
+      } else {
+        badge(st, "Boxa nu redă link-ul", "err");
+        say("Boxa nu a pornit postul. De obicei cauza e HTTPS, un playlist sau un link care nu mai funcționează.", "err");
+      }
+    } catch(e){ badge(st, "Eroare", "err"); fail(e); }
+  });
+}
+
+async function store(i, btn, quiet){
+  const ip = needIp(); if (!ip) return false;
+  const p = prepare(i); if (!p) return false;
+  const st = $(`#p${i+1}-state`);
+  return busy(btn, async () => {
+    try {
+      say(`Salvez „${p.name}” pe butonul ${i+1}…`, "busy");
+      const r = await api("store", {ip, n:i+1, name:p.name, url:p.url});
+      if (r.stored === null){
+        badge(st, `Trimis. Apasă butonul ${i+1} ca să verifici`, "info");
+        if (!quiet) say(`Am trimis „${p.name}” pe butonul ${i+1}. Boxa nu confirmă salvarea în browser: apasă butonul ${i+1} ca să verifici. Dacă nu a rămas, ține-l apăsat pe boxă până piuie.`, "ok");
+      } else if (r.stored){
+        badge(st, `Salvat pe butonul ${i+1}`, "ok");
+        if (!quiet) say(`„${p.name}” e acum pe butonul ${i+1}.`, "ok");
+      } else {
+        badge(st, `Ține apăsat butonul ${i+1} pe boxă`, "warn");
+        say(`Boxa nu a acceptat salvarea automată. „${p.name}” cântă acum: ține apăsat butonul ${i+1} pe boxă până piuie.`, "err");
+      }
+      playingName = p.name; renderKeys();
+      return r.stored !== false;
+    } catch(e){ badge(st, "Eroare", "err"); fail(e); return false; }
+  });
+}
+
+$("#saveall").addEventListener("click", async e => {
+  const btn = e.currentTarget;
+  const todo = cfg.presets.map((p, i) => p.url.trim() ? i : -1).filter(i => i >= 0);
+  if (!todo.length){ say("Niciun buton nu are link completat.", "err"); return; }
+  await busy(btn, async () => {
+    let ok = 0;
+    for (const i of todo){ if (await store(i, null, true)) ok++; }
+    say(`Gata: ${ok} din ${todo.length} butoane salvate.`, ok === todo.length ? "ok" : "err");
+  });
+});
+
+/* ---------- diagnostic ---------- */
+function showDiag(dg){
+  const box = $("#diag"); box.textContent = ""; box.className = "diag";
+  if (!dg) return null;
+  const fw = dg.firmware ? ` (firmware ${dg.firmware})` : "";
+  if (dg.lir === null && dg.firmware_ok !== false) return null;
+  if (dg.firmware_ok === false){
+    box.classList.add("bad");
+    box.append(el("p", {class:"msg"}, el("strong", {text:"Firmware prea vechi"}),
+      `Boxa are firmware ${dg.firmware}. SoundPloy funcționează doar cu firmware 27 sau mai nou, așa că boxa trebuie actualizată întâi.`));
+    return false;
+  }
+  if (!dg.lir){
+    box.classList.add("bad");
+    box.append(
+      el("p", {class:"msg"}, el("strong", {text:"Radioul pe internet nu e activat pe boxă"}),
+        "De aceea apare eroarea 1005 la orice post. Fă configurarea inițială din Ghid, așteaptă circa 3 minute, apoi apasă „Conectează”."),
+      el("button", {class:"btn primary", type:"button", onclick: () => { selectTab($("#t-gd"), true); $("#cmds").scrollIntoView({block:"center"}); }}, "Deschide configurarea inițială"));
+    return false;
+  }
+  box.classList.add("good");
+  box.textContent = `Radioul pe internet e activ pe boxă${fw}.`;
+  return true;
+}
+
+/* ---------- boxa ---------- */
+async function refreshNow(ip){
+  try {
+    const np = await api("nowplaying", {ip});
+    showNow(np); return np;
+  } catch(e){ return null; }
+}
+function showNow(np){
+  const n = $("#now"); n.textContent = "";
+  if (!np || !np.source){ return; }
+  const playing = /PLAY|BUFFER/.test(np.status || "");
+  playingName = playing ? (np.name || "") : "";
+  if (np.source === "STANDBY"){ n.textContent = "Boxa e în standby."; }
+  else if (playing){ n.append("Acum: ", el("strong", {text: np.name || np.source})); }
+  else { n.textContent = "Nu cântă nimic acum."; }
+  renderKeys();
+}
+
+$("#discover").addEventListener("click", e => busy(e.currentTarget, async () => {
+  try {
+    say("Caut boxa în rețeaua locală…", "busy");
+    const res = await api("discover");
+    if (!res.length){ say("Nu am găsit nicio boxă. Verifică dacă e pe același Wi-Fi sau scrie IP-ul manual (vezi Ghidul).", "err"); return; }
+    $("#ip").value = res[0].ip; cfg.ip = res[0].ip; persist(); renderSetup();
+    say(`Am găsit o boxă la ${res[0].ip}.`, "ok");
+    await connect($("#connect"));
+  } catch(err){ fail(err); }
+}));
+
+async function connect(btn){
+  const ip = needIp(); if (!ip) return;
+  await busy(btn, async () => {
+    try {
+      say(`Mă conectez la ${ip}…`, "busy");
+      const d = await api("connect", {ip});
+      for (const [id, p] of Object.entries(d.presets || {})){
+        const i = +id - 1; if (i < 0 || i > 5) continue;
+        if (p.source === "LOCAL_INTERNET_RADIO"){ cfg.presets[i] = {name:p.name, url:p.url}; }
+        else if (!cfg.presets[i].url){ cfg.presets[i] = {name:p.name, url:""}; }
+      }
+      persist(); renderPresets(); renderKeys(); renderSetup();
+      setVolUi(d.volume);
+      $("#pill").classList.add("on"); $("#pill-t").textContent = `Conectat: ${d.name}`;
+      showNow(d.now);
+      const ready = showDiag(d.diag);
+      const note = $("#envnote"); note.textContent = ""; note.className = "diag";
+      if (!d.readable){
+        note.classList.add("bad");
+        note.append(el("p", {class:"msg"}, el("strong", {text:"Boxa primește comenzi, dar nu îi pot citi răspunsurile"}),
+          "Pornirea posturilor, salvarea pe butoane și volumul funcționează. Ce e deja salvat pe butoane nu se poate afișa aici, iar confirmările le verifici ascultând boxa."));
+      }
+      if (ready === false) say(`Conectat la „${d.name}”, dar boxa nu e încă pregătită pentru radio pe internet. Vezi mesajul de sus.`, "err");
+      else if (d.presets) say(`Conectat la „${d.name}”. Butoanele de pe boxă au fost citite.`, "ok");
+      else say(`Boxa de la ${ip} răspunde. Poți porni și salva posturi.`, "ok");
+    } catch(e){
+      $("#pill").classList.remove("on"); $("#pill-t").textContent = "Neconectat"; fail(e);
+    }
+  });
+}
+$("#connect").addEventListener("click", e => connect(e.currentTarget));
+$("#ip").addEventListener("keydown", e => { if (e.key === "Enter") connect($("#connect")); });
+
+const vol = $("#vol");
+vol.addEventListener("input", () => { $("#vol-o").value = vol.value; vol.setAttribute("aria-valuetext", vol.value + " din 100"); });
+vol.addEventListener("change", async () => {
+  const ip = needIp(); if (!ip) return;
+  try { await api("volume", {ip, volume:+vol.value}); say(`Volum ${vol.value}.`, "ok"); } catch(e){ fail(e); }
+});
+$("#power").addEventListener("click", e => busy(e.currentTarget, async () => {
+  const ip = needIp(); if (!ip) return;
+  try { await api("key", {ip, key:"POWER"}); say("Comanda de pornire/oprire a fost trimisă.", "ok");
+        await wait(2000); await refreshNow(ip); } catch(err){ fail(err); }
+}));
+
+/* ---------- posturile mele ---------- */
+function renderLib(){
+  const ul = $("#lib"); ul.textContent = "";
+  if (!cfg.library.length){
+    ul.append(el("li", {class:"empty"}, "Lista e goală. Adaugă un link mai sus sau caută un post în fila „Caută posturi”."));
+    fillPicks(); return;
+  }
+  cfg.library.forEach((it, k) => {
+    const st = el("span", {class:"badge", "aria-live":"polite"});
+    const sel = el("select", {"aria-label":`Butonul pentru ${it.name}`},
+      ...[1,2,3,4,5,6].map(n => el("option", {value:String(n), text:`Butonul ${n}`})));
+    ul.append(el("li", {class:"item"},
+      el("div", {class:"meta"}, el("p", {class:"name", text:it.name}), el("p", {class:"url", text:it.url}), st),
+      el("div", {class:"acts"},
+        el("button", {class:"btn", type:"button", onclick: e => checkLink(it.url, st, e.currentTarget)}, "Verifică"),
+        el("button", {class:"btn", type:"button", onclick: e => listen(it, e.currentTarget)}, "Ascultă"),
+        sel,
+        el("button", {class:"btn primary", type:"button", onclick: e => {
+          const i = +sel.value - 1;
+          cfg.presets[i] = {name:it.name, url:it.url}; syncPreset(i); persist(); renderKeys();
+          store(i, e.currentTarget);
+        }}, "Pune pe buton"),
+        el("button", {class:"btn quiet danger", type:"button", "aria-label":`Șterge ${it.name}`, onclick: () => {
+          if (!confirm(`Ștergi „${it.name}” din listă?`)) return;
+          cfg.library.splice(k, 1); persist(); renderLib(); say(`„${it.name}” a fost șters din listă.`, "ok");
+        }}, "Șterge"))));
+  });
+  fillPicks();
+}
+
+function addToLib(name, url){
+  const ex = cfg.library.find(x => x.url === url);
+  if (ex){ ex.name = name; } else { cfg.library.push({name, url}); }
+  persist(); renderLib();
+  return !ex;
+}
+
+$("#addform").addEventListener("submit", e => {
+  e.preventDefault();
+  const url = fixUrl($("#add-url").value);
+  if (!url){ $("#add-url").focus(); return; }
+  let name = $("#add-name").value.trim();
+  if (!name){ try { name = new URL(url).hostname; } catch(_) { name = url; } }
+  const isNew = addToLib(name, url);
+  $("#add-name").value = ""; $("#add-url").value = ""; $("#add-name").focus();
+  say(isNew ? `„${name}” a fost adăugat în listă.` : `„${name}” era deja în listă, l-am actualizat.`, "ok");
+});
+
+function parseList(text){
+  const out = [];
+  for (let line of text.split(/\r?\n/)){
+    line = line.trim(); if (!line) continue;
+    const m = line.match(/(https?:\/\/\S+)/i);
+    if (!m) continue;
+    let name = line.slice(0, m.index).replace(/[\t|;,:\-–]+\s*$/, "").trim();
+    if (!name){ try { name = new URL(m[1]).hostname; } catch(_) { name = m[1]; } }
+    if (/^(post|nume|name)$/i.test(name) && /url/i.test(line)) continue;
+    out.push({name: name.slice(0,60), url: m[1]});
+  }
+  return out;
+}
+$("#bulk-add").addEventListener("click", () => {
+  const items = parseList($("#bulk").value);
+  if (!items.length){ say("N-am găsit niciun link în listă. Fiecare rând trebuie să conțină un link care începe cu http.", "err"); $("#bulk").focus(); return; }
+  let added = 0, https = 0;
+  for (const it of items){
+    if (/^https:/i.test(it.url)) https++;
+    if (!cfg.library.find(x => x.url === it.url)){ cfg.library.push(it); added++; }
+  }
+  persist(); renderLib(); $("#bulk").value = "";
+  let msg = `Am adăugat ${added} posturi` + (items.length > added ? ` (${items.length - added} erau deja în listă)` : "") + ".";
+  if (https) msg += ` ${https} au link HTTPS și probabil nu vor merge pe boxă.`;
+  say(msg, https ? "err" : "ok");
+});
+
+const CHECK_TXT = {"OK":["Link funcțional","ok"], "HTTPS":["HTTPS – probabil nu merge","warn"],
+  "-> HTTPS":["Redirecționează spre HTTPS","warn"], "playlist":["Playlist, nu stream","warn"],
+  "gol":["Nu trimite sunet","err"], "mort":["Nu răspunde","err"],
+  "nu-verific":["Nu se poate verifica din browser. Încearcă „Ascultă” pe boxă","info"],
+  "neverificat":["Neverificat recent","info"]};
+
+async function checkLink(url, node, btn){
+  await busy(btn, async () => {
+    badge(node, "Verific…", "info");
+    try { const r = await api("check", {url}); const [t,k] = CHECK_TXT[r] || [r,"info"]; badge(node, t, k); return r; }
+    catch(e){ badge(node, "Eroare la verificare", "err"); }
+  });
+}
+
+async function listen(it, btn){
+  const ip = needIp(); if (!ip) return;
+  await busy(btn, async () => {
+    try {
+      say(`Pornesc „${it.name}” pe boxă…`, "busy");
+      await api("play", {ip, name:it.name.slice(0,40), url:it.url});
+      await wait(5000); await refreshNow(ip);
+      say(`Am trimis „${it.name}” la boxă.`, "ok");
+    } catch(e){ fail(e); }
+  });
+}
+
+/* ---------- cautare ---------- */
+let searchGen = 0;
+$("#searchform").addEventListener("submit", async e => {
+  e.preventDefault();
+  const gen = ++searchGen;
+  const btn = e.submitter || $("#searchform button");
+  const ul = $("#results"), note = $("#res-note");
+  ul.textContent = ""; note.textContent = "Caut…";
+  await busy(btn, async () => {
+    let res;
+    try { res = await api("search", {q:$("#q").value.trim(), ro:$("#ro").checked}); }
+    catch(err){ note.textContent = String(err.message || err); return; }
+    if (gen !== searchGen) return;
+    if (!res.length){ note.textContent = "Niciun rezultat. Încearcă alt nume sau debifează „Doar din România”."; return; }
+    const rows = res.map(r => {
+      const state = /^https:/i.test(r.url) ? "HTTPS" : /\.(m3u8?|pls)(\?|$)/i.test(r.url) ? "playlist" : r.ok ? "OK" : "neverificat";
+      const [t, k] = CHECK_TXT[state];
+      const st = el("span", {class:"badge " + k, text:t});
+      const meta = [r.country, r.codec, r.bitrate ? r.bitrate + " kbps" : ""].filter(Boolean).join(", ");
+      const li = el("li", {class:"item"},
+        el("div", {class:"meta"}, el("p", {class:"name", text:r.name || "Fără nume"}),
+          el("p", {class:"url", text:meta}), st),
+        el("div", {class:"acts"},
+          el("button", {class:"btn", type:"button", onclick: ev => listen(r, ev.currentTarget)}, "Ascultă pe boxă"),
+          el("button", {class:"btn primary", type:"button", onclick: () => {
+            const isNew = addToLib((r.name || r.url).slice(0,60), r.url);
+            say(isNew ? `„${r.name}” a fost adăugat la Posturile mele.` : `„${r.name}” e deja în listă.`, "ok");
+          }}, "Adaugă în listă")));
+      return {li, state};
+    });
+    const good = rows.filter(r => r.state === "OK");
+    [...good, ...rows.filter(r => r.state !== "OK")].forEach(r => ul.append(r.li));
+    const gtxt = good.length === 1 ? "Unul are" : good.length ? `${good.length} au` : "Niciunul nu are";
+    note.textContent = `${rows.length === 1 ? "Un post găsit" : rows.length + " posturi găsite"}. ${gtxt} link http verificat de radio-browser.info` + (good.length ? " și apar primele." : ".");
+  });
+});
+
+/* ---------- ghid ---------- */
+/* Comanda de configurare, cu IP-ul completat. Browserul nu poate deschide
+   portul 17000 (TCP brut), asa ca o ruleaza utilizatorul o singura data. */
+let setupOs = /Win/i.test(navigator.platform || navigator.userAgent) ? "win" : "mac";
+function setupCommand(os, ip){
+  if (os === "win"){
+    return [
+      `$c = New-Object Net.Sockets.TcpClient('${ip}', 17000); $w = New-Object IO.StreamWriter($c.GetStream())`,
+      `$w.Write('${SETUP_LINES[0]}' + "\`r\`n"); $w.Flush(); Start-Sleep 2`,
+      `$w.Write('${SETUP_LINES[1]}' + "\`r\`n"); $w.Flush(); Start-Sleep 1; $c.Close(); "Trimis. Boxa reporneste."`,
+    ].join("\n");
+  }
+  return `(printf '%s\\r\\n' '${SETUP_LINES[0]}'; sleep 2; printf 'sys reboot\\r\\n'; sleep 1) | nc ${ip} 17000; echo "Trimis. Boxa reporneste."`;
+}
+function renderSetup(){
+  const raw = ($("#ip").value || cfg.ip || "").trim();
+  const ip = /^\d{1,3}(\.\d{1,3}){3}$/.test(raw) && raw !== SETUP_NET ? raw : "IP_BOXA";
+  $("#cmds").textContent = setupCommand(setupOs, ip);
+  $("#os-mac").setAttribute("aria-pressed", setupOs === "mac");
+  $("#os-win").setAttribute("aria-pressed", setupOs === "win");
+  $("#os-how").textContent = setupOs === "win"
+    ? "Pe Windows: apasă tasta Windows, scrie „PowerShell”, deschide-l și lipește comanda (clic dreapta lipește)."
+    : "Pe Mac: apasă Cmd + Spațiu, scrie „Terminal”, deschide-l și lipește comanda (Cmd + V).";
+  if (ip === "IP_BOXA") $("#os-how").textContent += " Completează întâi adresa IP a boxei în câmpul de sus, ca să apară în comandă.";
+}
+$("#os-mac").addEventListener("click", () => { setupOs = "mac"; renderSetup(); });
+$("#os-win").addEventListener("click", () => { setupOs = "win"; renderSetup(); });
+$("#ip").addEventListener("input", renderSetup);
+$("#copy").addEventListener("click", async () => {
+  renderSetup();
+  if ($("#cmds").textContent.includes("IP_BOXA")){ say("Completează întâi adresa IP a boxei.", "err"); $("#ip").focus(); return; }
+  try { await navigator.clipboard.writeText($("#cmds").textContent); say("Comanda a fost copiată. Lipește-o în " + (setupOs === "win" ? "PowerShell" : "Terminal") + ".", "ok"); }
+  catch(_) { const r = document.createRange(); r.selectNodeContents($("#cmds"));
+    const s = getSelection(); s.removeAllRanges(); s.addRange(r); say("Comanda e selectată. Apasă Ctrl+C (Cmd+C pe Mac).", "ok"); }
+});
+
+/* ---------- file (tabs) ---------- */
+const tabs = [...document.querySelectorAll('[role=tab]')];
+function selectTab(t, focus){
+  tabs.forEach(x => {
+    const on = x === t;
+    x.setAttribute("aria-selected", on); x.tabIndex = on ? 0 : -1;
+    document.getElementById(x.getAttribute("aria-controls")).hidden = !on;
+  });
+  if (focus) t.focus();
+}
+tabs.forEach((t, i) => {
+  t.addEventListener("click", () => selectTab(t));
+  t.addEventListener("keydown", e => {
+    let j = null;
+    if (e.key === "ArrowRight") j = (i+1) % tabs.length;
+    if (e.key === "ArrowLeft") j = (i-1+tabs.length) % tabs.length;
+    if (e.key === "Home") j = 0;
+    if (e.key === "End") j = tabs.length-1;
+    if (j !== null){ e.preventDefault(); selectTab(tabs[j], true); }
+  });
+});
+
+/* ---------- afisare: marime text, tema ---------- */
+const store_ = {get:k => { try { return localStorage.getItem(k); } catch(_) { return null; } },
+                set:(k,v) => { try { localStorage.setItem(k, v); } catch(_) {} }};
+let scale = +(store_.get("scale") || 100);
+function applyScale(){ document.documentElement.style.fontSize = scale + "%"; store_.set("scale", scale); }
+$("#bigger").addEventListener("click", () => { scale = Math.min(150, scale + 10); applyScale(); say(`Text ${scale}%.`); });
+$("#smaller").addEventListener("click", () => { scale = Math.max(80, scale - 10); applyScale(); say(`Text ${scale}%.`); });
+applyScale();
+
+function currentDark(){
+  const t = document.documentElement.dataset.theme;
+  return t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+}
+function applyTheme(t){
+  if (t) document.documentElement.dataset.theme = t;
+  const dark = currentDark();
+  $("#theme").setAttribute("aria-pressed", dark);
+  $("#theme").textContent = dark ? "Temă luminoasă" : "Temă întunecată";
+}
+$("#theme").addEventListener("click", () => { const t = currentDark() ? "light" : "dark"; store_.set("theme", t); applyTheme(t); });
+applyTheme(store_.get("theme"));
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => applyTheme());
+
+/* ---------- salvare / incarcare fisier ---------- */
+$("#export").addEventListener("click", () => {
+  const blob = new Blob([JSON.stringify({ip:cfg.ip, presets:cfg.presets, library:cfg.library}, null, 2)], {type:"application/json"});
+  const a = el("a", {href:URL.createObjectURL(blob), download:"posturi-soundtouch.json"});
+  document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  say("Posturile au fost salvate în fișierul posturi-soundtouch.json.", "ok");
+});
+$("#import").addEventListener("click", () => $("#import-f").click());
+$("#import-f").addEventListener("change", async e => {
+  const f = e.target.files[0]; e.target.value = ""; if (!f) return;
+  try {
+    const j = JSON.parse(await f.text());
+    localStorage.setItem(KEY, JSON.stringify(j));
+    cfg = loadCfg().cfg;
+    $("#ip").value = cfg.ip || ""; renderPresets(); renderKeys(); renderLib(); renderSetup();
+    say(`Am încărcat ${cfg.library.length} posturi din listă și butoanele din fișier.`, "ok");
+  } catch(_) { say("Fișierul nu pare o listă de posturi salvată din această pagină.", "err"); }
+});
+
+/* ---------- browser ---------- */
+function envCheck(){
+  const ua = navigator.userAgent;
+  const chromium = !!navigator.userAgentData?.brands?.some(b => /Chrom|Edge/i.test(b.brand)) || /Chrome\/|Edg\//.test(ua);
+  const mobile = navigator.userAgentData?.mobile || /Android|iPhone|iPad/i.test(ua);
+  if (chromium && !mobile) return;
+  const note = $("#envnote"); note.className = "diag bad"; note.textContent = "";
+  note.append(el("p", {class:"msg"}, el("strong", {text: mobile ? "Deschide pagina de pe calculator" : "Deschide pagina în Chrome sau Edge"}),
+    "Doar Chrome și Edge pe calculator permit unei pagini web să vorbească cu boxa din rețeaua de acasă. Căutarea și lista de posturi merg oriunde."));
+}
+
+/* ---------- pornire ---------- */
+(async () => {
+  try {
+    const st = await api("state");
+    cfg = st.cfg;
+    $("#ip").value = cfg.ip || "";
+    renderPresets(); renderKeys(); renderLib(); renderSetup(); envCheck();
+    if (st.first){
+      selectTab($("#t-gd"));
+      say("Bun venit! Dacă boxa nu e încă pe Wi-Fi, urmează Ghidul de configurare de mai jos.");
+    } else if (cfg.ip){
+      connect($("#connect"));
+    }
+  } catch(e){ fail(e); }
+})();
+</script>
+</body>
+</html>
