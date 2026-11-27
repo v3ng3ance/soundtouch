@@ -533,9 +533,42 @@ async function ensureDev(ip){
   closeWs();
   const p = await probe(ip);
   if (!p) throw errUnreachable(ip);
-  Object.assign(dev, {ip, mode:p.mode, np:null, vol:null, presets:null, deviceID:""});
+  Object.assign(dev, {ip, mode:p.mode, np:null, vol:null, presets:null, deviceID:"", str:null});
   if (p.text){ const d = xml(p.text); dev.deviceID = d?.documentElement.getAttribute("deviceID") || ""; }
   openWs(ip);
+  dev.str = await detectStr(ip);
+}
+
+/* ---------- SoundTouch Reborn (STR) ----------
+   Cu STR instalat, butoanele 1-6 sunt ale agentului STR, nu ale memoriei Bose.
+   Agentul raspunde pe :17008 (SoundTouch 20/30/Portable) sau :8888 (ST10).
+   Pornire post: POST /api/play {"url"}. Salvare pe buton: POST /api/box/save-playing {"slot":N}. */
+async function detectStr(ip){
+  for (const port of [17008, 8888]){
+    const url = `http://${ip}:${port}/api/agent/version`;
+    try {
+      const r = await fetchT(url, {}, 2500);
+      let version = "";
+      try { const j = await r.json(); version = j.version || j.agent || ""; } catch(_) {}
+      return {port, cors:true, version};
+    } catch(_) {}
+    try { await fetchT(url, {mode:"no-cors"}, 2500); return {port, cors:false, version:""}; } catch(_) {}
+  }
+  return null;
+}
+async function strPost(ip, path, obj){
+  const url = `http://${ip}:${dev.str.port}${path}`, body = JSON.stringify(obj);
+  if (dev.str.cors){
+    try {
+      const r = await fetchT(url, {method:"POST", headers:{"Content-Type":"application/json"}, body}, 10000);
+      let j = null; try { j = await r.json(); } catch(_) {}
+      if (!r.ok) throw new Error((j && (j.reason || j.error)) || `STR a răspuns cu eroarea ${r.status}.`);
+      return j || true;
+    } catch(e){ if (!(e instanceof TypeError)) throw e; }   // preflight refuzat: incercam cererea simpla
+  }
+  try { await fetchT(url, {method:"POST", mode:"no-cors", headers:{"Content-Type":"text/plain"}, body}, 10000); }
+  catch(_) { throw new Error("Agentul SoundTouch Reborn nu răspunde. Repornește boxa și încearcă din nou."); }
+  return null;   // trimis, fara confirmare
 }
 
 /* Citire: fetch normal daca boxa permite, altfel cerere prin WebSocket. */
@@ -740,16 +773,30 @@ const API = {
       diag = {firmware: fw, firmware_ok: isNaN(major) ? null : major >= 27, lir: src ? !!lir : null};
     }
     const v = vol?.querySelector("actualvolume")?.textContent;
-    return {name, readable: !!(info || pr), presets: pr ? presetsFrom(pr) : null,
+    if (dev.str && diag) diag.lir = null;   // cu STR sursa Bose de radio nu mai e necesara
+    return {name, readable: !!(info || pr), str: dev.str, presets: pr && !dev.str ? presetsFrom(pr) : null,
       volume: v != null ? +v : dev.vol, now: npInfo(np?.querySelector("nowPlaying") || np?.documentElement || dev.np), diag};
   },
   async nowplaying({ip}){
     const d = await boxRead(ip, "/now_playing");
     return npInfo(d ? (d.querySelector("nowPlaying") || d.documentElement) : dev.np);
   },
-  async play({ip, name, url}){ return boxPost(ip, "/select", contentItem(name, url)); },
+  async play({ip, name, url}){
+    await ensureDev(ip);
+    if (dev.str) return strPost(ip, "/api/play", {url});
+    return boxPost(ip, "/select", contentItem(name, url));
+  },
   async store({ip, n, name, url}){
     if (!(n >= 1 && n <= 6)) throw new Error("Butonul trebuie să fie între 1 și 6.");
+    await ensureDev(ip);
+    if (dev.str){
+      await strPost(ip, "/api/play", {url});
+      await wait(6000);    // STR salveaza ce canta: lasam postul sa porneasca
+      let r;
+      try { r = await strPost(ip, "/api/box/save-playing", {slot:n}); }
+      catch(e){ return {stored:false, reason:String(e.message || e)}; }
+      return {stored: r === null ? null : true, str:true};
+    }
     await boxPost(ip, "/select", contentItem(name, url));
     await wait(2000);
     let sent;
@@ -764,6 +811,8 @@ const API = {
   async key({ip, key}){
     const ok = new Set(["POWER", "PLAY_PAUSE", ...[1,2,3,4,5,6].map(i => `PRESET_${i}`)]);
     if (!ok.has(key)) throw new Error("Tastă necunoscută.");
+    await ensureDev(ip);
+    if (dev.str && key.startsWith("PRESET_")){ await strPost(ip, `/api/play/${key.slice(7)}`, {}); return true; }
     for (const st of ["press", "release"]) await boxPost(ip, "/key", `<key state="${st}" sender="Gabbo">${key}</key>`);
     return true;
   },
@@ -825,7 +874,7 @@ function fixUrl(url){
   url = (url || "").trim();
   if (!url) return null;
   if (!/^https?:\/\//i.test(url)) url = "http://" + url;
-  if (/^https:\/\//i.test(url)){
+  if (/^https:\/\//i.test(url) && !dev.str){
     if (confirm("Link-ul începe cu https://, iar boxa de obicei nu îl poate reda.\n\nÎncerc aceeași adresă cu http://?\n(OK = da, Anulează = păstrez https)"))
       url = "http://" + url.slice(8);
   }
@@ -1049,12 +1098,17 @@ async function connect(btn){
       showNow(d.now);
       const ready = showDiag(d.diag);
       const note = $("#envnote"); note.textContent = ""; note.className = "diag";
-      if (!d.readable){
+      if (d.str){
+        applyRo();
+        note.classList.add("good");
+        note.textContent = "SoundTouch Reborn e instalat pe boxă: posturile pornesc și se salvează pe butoane prin STR. Merg și link-urile HTTPS.";
+      } else if (!d.readable){
         note.classList.add("bad");
         note.append(el("p", {class:"msg"}, el("strong", {text:"Boxa primește comenzi, dar nu îi pot citi răspunsurile"}),
           "Pornirea posturilor, salvarea pe butoane și volumul funcționează. Ce e deja salvat pe butoane nu se poate afișa aici, iar confirmările le verifici ascultând boxa."));
       }
-      if (ready === false) say(`Conectat la „${d.name}”, dar boxa nu e încă pregătită pentru radio pe internet. Vezi mesajul de sus.`, "err");
+      if (d.str) say(`Conectat la „${d.name}” prin SoundTouch Reborn.`, "ok");
+      else if (ready === false) say(`Conectat la „${d.name}”, dar boxa nu e încă pregătită pentru radio pe internet. Vezi mesajul de sus.`, "err");
       else if (d.presets) say(`Conectat la „${d.name}”. Butoanele de pe boxă au fost citite.`, "ok");
       else say(`Boxa de la ${ip} răspunde. Poți porni și salva posturi.`, "ok");
     } catch(e){
@@ -1245,7 +1299,10 @@ function normStation(s){
     codec: s.codec || "", bitrate: s.bitrate || 0, clicks: s.clickcount || 0, votes: s.votes || 0, ok: s.lastcheckok === 1};
 }
 const httpUrl = st => st.urls.find(u => /^http:/i.test(u));
-function speakerUrl(st){ return httpUrl(st) || st.urls[0].replace(/^https:/i, "http:"); }
+function speakerUrl(st){
+  if (dev.str) return st.urls[0];   // proxy-ul STR reda si HTTPS / HLS
+  return httpUrl(st) || st.urls[0].replace(/^https:/i, "http:");
+}
 function browserUrls(st){
   const https = st.urls.filter(u => /^https:/i.test(u));
   return [...https, ...st.urls.filter(u => !https.includes(u))];
@@ -1337,7 +1394,7 @@ function stationCard(st){
   const tags = [];
   if (st.bitrate) tags.push(el("span", {class:"tag", text:`${st.bitrate} kbps`}));
   if (st.codec) tags.push(el("span", {class:"tag", text:st.codec}));
-  tags.push(httpUrl(st) ? el("span", {class:"tag ok", text:"merge pe boxă"}) : el("span", {class:"tag warn", text:"doar HTTPS"}));
+  tags.push(httpUrl(st) || dev.str ? el("span", {class:"tag ok", text:"merge pe boxă"}) : el("span", {class:"tag warn", text:"doar HTTPS"}));
   const meta = [st.state, st.genres[0] || st.tags.slice(0, 2).join(", ")].filter(Boolean).join(" · ");
   const li = el("li", {class:"st" + (live ? " on" : ""), "data-id": st.id},
     logoNode(st, "logo"),
